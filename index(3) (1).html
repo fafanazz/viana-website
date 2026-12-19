@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="دانشنامه جامع ارتباطات، سنسورها، میکروکنترلرها و PWM برای گلخانه هوشمند">
+<meta name="theme-color" content="#061712">
+<meta property="og:title" content="آزمایشگاه گلخانه هوشمند | ویانا فرهادیه">
+<meta property="og:description" content="دانشنامه مهندسی سنسورها، ارتباطات، میکروکنترلرها، PWM و هوش مصنوعی در گلخانه هوشمند">
+<title>آزمایشگاه گلخانه هوشمند | ویانا فرهادیه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07131d;--panel:#0e202c;--panel2:#132b38;--line:#244653;--txt:#eaf5f3;--muted:#a2bdc0;--mint:#55e0b1;--gold:#f4c66b;--blue:#6bc7f0;--purple:#b6a0ff;--shadow:0 18px 50px #0005}
+[data-theme="light"]{--bg:#f2f7f6;--panel:#fff;--panel2:#eaf3f1;--line:#d2e2df;--txt:#17313a;--muted:#567078;--mint:#078d68;--gold:#a66b00;--blue:#087eaf;--purple:#7152bd;--shadow:0 14px 35px #24465314}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:radial-gradient(900px 500px at 90% -10%,#1c675533,transparent 65%),var(--bg);color:var(--txt);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.95}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topin{max-width:1240px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px}.brand{font-weight:900;white-space:nowrap}.brand b{color:var(--mint)}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:2px;direction:ltr}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin-right:auto}nav a,.tool{border:1px solid transparent;color:var(--muted);padding:7px 11px;border-radius:10px;font-size:13px;background:none;cursor:pointer}nav a:hover,nav a.active,.tool:hover{background:var(--panel2);border-color:var(--line);color:var(--txt)}
+.wrap{max-width:1200px;margin:auto;padding:26px 20px 80px}.hero{padding:62px 24px 42px;text-align:center;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,#0d382f99,#132a4899),var(--panel);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.eyebrow{display:inline-block;border:1px solid #55e0b155;color:var(--mint);border-radius:50px;padding:5px 14px;font-size:12px;direction:ltr}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.35;margin:18px 0 8px}.hero h1 span{color:var(--mint)}.hero p{max-width:760px;margin:0 auto 22px;color:var(--muted)}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 17px;border-radius:12px;cursor:pointer;font-weight:700}.btn.primary{background:var(--mint);color:#06241b;border-color:var(--mint)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.card,.sectionbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.stat strong{font-size:26px;color:var(--mint);display:block}.stat span{font-size:12px;color:var(--muted)}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:36px 0 14px}.heading h2{margin:0;font-size:25px}.heading p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{transition:.2s}.card:hover{transform:translateY(-3px);border-color:#55e0b177}.card .tag{font-size:11px;color:var(--mint);letter-spacing:.5px}.card h3{margin:5px 0;color:var(--txt)}.card p{margin:4px 0;color:var(--muted);font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.chip{border:1px solid var(--line);background:var(--panel2);padding:4px 10px;border-radius:8px;font-size:12px}
+.searchrow{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.searchrow input{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line);color:var(--txt);padding:11px 14px;border-radius:12px}
+.section{margin-top:40px}.section h2{font-size:25px;margin:0 0 8px}.lead{color:var(--muted);margin-top:0}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin:14px 0;background:var(--panel)}table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:right;font-size:13px}th{background:var(--panel2);color:var(--mint);white-space:nowrap}tr:last-child td{border:0}
+.note{border-right:3px solid var(--gold);background:#f4c66b12;padding:12px 15px;border-radius:10px;color:var(--muted);margin:14px 0}.good{border-color:var(--mint);background:#55e0b10d}
+details{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin:9px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--muted);margin-bottom:0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toc a{font-size:12px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:5px 10px;border-radius:9px}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.control{background:var(--panel2);padding:15px;border-radius:13px}.control label{display:flex;justify-content:space-between;font-weight:700}.control input{width:100%;accent-color:var(--mint)}.wave{height:110px;background:var(--panel2);border-radius:12px;display:flex;align-items:center;padding:12px;overflow:hidden}.pulse{height:55px;background:var(--mint);width:50%;transition:width .2s;clip-path:polygon(0 100%,0 0,50% 0,50% 100%,100% 100%,100% 0,100% 100%)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{background:var(--panel2);padding:12px;border-radius:12px;text-align:center}.metric b{display:block;color:var(--mint);font-size:20px}.metric small{color:var(--muted)}
+pre{direction:ltr;text-align:left;white-space:pre;overflow:auto;background:#061018;color:#b8f5d9;padding:16px;border-radius:13px;font-size:12px;line-height:1.7}
+footer{border-top:1px solid var(--line);text-align:center;padding:28px;color:var(--muted);font-size:13px}footer b{color:var(--mint)}
+@media(max-width:760px){.topin{align-items:flex-start;flex-wrap:wrap}.topin nav{order:3;width:100%;overflow:auto;flex-wrap:nowrap}.topin nav a{white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}.grid,.sim{grid-template-columns:1fr}.hero{padding:42px 17px}.heading{display:block}.heading p{margin-top:5px}}
+
+/* --- Professional edition enhancements --- */
+:root{scrollbar-color:var(--mint) var(--panel)}
+::selection{background:var(--mint);color:#06241b}
+.top{box-shadow:0 8px 28px #0002}
+.topin{min-height:70px}
+.brand{font-size:15px;letter-spacing:.3px}
+nav a{transition:background .2s,border-color .2s,color .2s}
+.hero{isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;z-index:-1}
+.hero:before{width:260px;height:260px;top:-130px;right:-70px;background:radial-gradient(circle,#55e0b12b,transparent 70%)}
+.hero:after{width:300px;height:300px;bottom:-190px;left:-80px;background:radial-gradient(circle,#6bc7f022,transparent 70%)}
+.hero h1{letter-spacing:-1px}
+.stat,.card,.sectionbox{backdrop-filter:blur(8px)}
+.stat{transition:transform .2s,border-color .2s}
+.stat:hover{transform:translateY(-3px);border-color:var(--mint)}
+.card{position:relative;overflow:hidden}
+.card:focus-visible,.btn:focus-visible,nav a:focus-visible,.tool:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.heading{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.heading h2{position:relative}
+.heading h2:after{content:"";display:block;width:48px;height:3px;background:var(--mint);border-radius:5px;margin-top:7px}
+.section{scroll-margin-top:100px}
+.tablewrap{box-shadow:var(--shadow)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:var(--panel2)}
+details[open]{border-color:var(--mint)}
+summary::marker{color:var(--mint)}
+pre{border:1px solid #244653;position:relative}
+.search-panel{margin:18px 0 28px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.search-panel label{display:block;font-weight:800;margin-bottom:7px}
+.search-panel input{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);outline:none}
+.search-panel input:focus{border-color:var(--mint);box-shadow:0 0 0 3px #55e0b122}
+.search-meta{font-size:12px;color:var(--muted);margin-top:7px}
+.floating-tools{position:fixed;left:18px;bottom:18px;z-index:30;display:flex;flex-direction:column;gap:8px}
+.float-btn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--txt);box-shadow:var(--shadow);cursor:pointer;font-size:18px}
+.float-btn:hover{border-color:var(--mint);color:var(--mint)}
+.copy-code{position:absolute;top:8px;right:8px;border:1px solid #3c665b;background:#102a25;color:#c8ffe8;border-radius:8px;padding:5px 9px;font-size:11px;cursor:pointer}
+.progress-track{height:3px;background:transparent;position:absolute;bottom:-1px;right:0;left:0}
+.progress-bar{height:100%;width:0;background:var(--mint);transition:width .08s}
+[hidden]{display:none!important}
+footer{line-height:2.2}
+@media(max-width:760px){
+ .wrap{padding:17px 13px 90px}.topin{padding:10px 13px;gap:8px}.brand small{font-size:9px}
+ nav{gap:3px!important;padding-bottom:3px}nav a{font-size:12px;padding:6px 9px}
+ .hero{border-radius:20px;padding:35px 15px}.hero h1{font-size:clamp(27px,8vw,40px)}
+ .stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}
+ .card,.sectionbox{padding:15px}.section h2,.heading h2{font-size:21px}
+ .floating-tools{left:12px;bottom:12px}.float-btn{width:41px;height:41px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+@media print{
+ .top,.floating-tools,.search-panel,.actions,.copy-code{display:none!important}
+ body{background:#fff!important;color:#111!important}
+ .wrap{max-width:none;padding:0}
+ .card,.stat,.sectionbox,.tablewrap{box-shadow:none;break-inside:avoid}
+ a{text-decoration:none}
+}
+
+/* VIANA SIGNATURE — premium botanical engineering edition */
+:root{
+ --bg:#061712;--panel:#0b241c;--panel2:#103126;--line:#244c3d;--txt:#eff8ef;
+ --muted:#a7c5b1;--mint:#8df0b5;--gold:#f4d58a;--blue:#8bd8df;--purple:#c3b2ff;
+ --shadow:0 24px 70px #0007;--glow:0 0 55px #66e9a51c;
+}
+[data-theme="light"]{
+ --bg:#f3f7f1;--panel:#fff;--panel2:#eaf2e7;--line:#d5e3d1;--txt:#172b20;
+ --muted:#5c7564;--mint:#16834f;--gold:#9c6b13;--blue:#087e91;--purple:#7152bd;
+ --shadow:0 18px 45px #1b412014;--glow:0 0 40px #16834f0d;
+}
+body{background:
+ radial-gradient(ellipse 70% 45% at 100% -5%,#2e8c5a25,transparent 70%),
+ radial-gradient(ellipse 50% 45% at -10% 45%,#1e6a5120,transparent 70%),
+ var(--bg);font-feature-settings:"ss01" on}
+.top{background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom-color:color-mix(in srgb,var(--mint) 20%,var(--line))}
+.topin{max-width:1360px;min-height:76px;padding:12px 26px}
+.brand{font-size:16px;letter-spacing:.7px}.brand b{color:var(--mint)}
+.brand small{letter-spacing:2.8px;font-size:9px}
+nav a{font-weight:700;border-radius:999px;padding:8px 13px}
+.wrap{max-width:1360px;padding:30px 26px 100px}
+.hero{
+ min-height:480px;padding:58px 5%;display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:34px;text-align:right;border-radius:34px;
+ background:linear-gradient(120deg,#061a13f5 0%,#0c2c20eF 52%,#143d2ce8 100%);
+ border:1px solid #76dca43b;box-shadow:var(--shadow),var(--glow)
+}
+.hero:before{width:430px;height:430px;top:-230px;right:20%;background:radial-gradient(circle,#79e8a52a,transparent 68%)}
+.hero:after{width:360px;height:360px;bottom:-240px;left:5%;background:radial-gradient(circle,#a5d98a1b,transparent 68%)}
+.hero-copy{position:relative;z-index:2}
+.hero .eyebrow{border-color:#8df0b566;background:#8df0b510;padding:7px 15px;font-weight:800;letter-spacing:1.4px}
+.hero h1{font-size:clamp(34px,5vw,62px);line-height:1.45;margin:20px 0 12px;letter-spacing:-1.6px}
+.hero h1 span{color:#9af0b9;text-shadow:0 0 30px #7ce8a533}
+.hero p{margin:0 0 25px;max-width:680px;color:#c0d8c8;font-size:16px;line-height:2.2}
+.hero .actions{justify-content:flex-start}
+.btn{border-radius:999px;padding:12px 21px;transition:.22s;font-size:13px}
+.btn.primary{background:linear-gradient(120deg,#9af0b9,#5bd79b);box-shadow:0 10px 28px #5bd79b2c}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0003}
+.hero-art{position:relative;min-height:330px;display:grid;place-items:center;isolation:isolate}
+.greenhouse-visual{width:min(100%,480px);aspect-ratio:1.16;position:relative;border:1px solid #9af0b94d;border-radius:28px;overflow:hidden;
+ background:linear-gradient(145deg,#163d2c,#071b14 70%);box-shadow:0 28px 70px #0008,inset 0 0 60px #80e5a111}
+.greenhouse-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#b2ffd41b 0 1px,transparent 1px 50%);background-size:32px 32px;opacity:.45}
+.greenhouse-visual:after{content:"";position:absolute;inset:12% 10% 16%;border:2px solid #a5eac477;border-bottom:0;transform:perspective(500px) rotateX(-9deg);clip-path:polygon(0 22%,50% 0,100% 22%,100% 100%,0 100%);border-radius:10px 10px 0 0}
+.plant-row{position:absolute;bottom:13%;left:8%;right:8%;height:43%;display:flex;align-items:end;justify-content:space-around;z-index:2}
+.plant{position:relative;width:12%;height:80%;border-bottom:4px solid #a0d58b}
+.plant:before,.plant:after{content:"";position:absolute;width:34px;height:18px;background:linear-gradient(130deg,#9de68c,#328c55);border-radius:100% 0 100% 0;bottom:35%;left:0;transform:rotate(-25deg);box-shadow:0 -25px 0 -2px #70c77a}
+.plant:after{left:auto;right:0;transform:scaleX(-1) rotate(-25deg);bottom:58%}
+.plant:nth-child(2n){height:65%}.plant:nth-child(3n){height:95%}
+.greenhouse-label{position:absolute;z-index:3;top:13%;right:9%;color:#d8ffe4;font-size:11px;letter-spacing:2px}
+.sensor-dot{position:absolute;z-index:4;width:11px;height:11px;border-radius:50%;background:#a5ffc0;box-shadow:0 0 0 6px #9af0b922,0 0 24px #9af0b9;animation:beacon 2s infinite}
+.sensor-dot.one{top:34%;left:24%}.sensor-dot.two{top:48%;right:23%;animation-delay:.6s}.sensor-dot.three{top:24%;right:43%;animation-delay:1.1s}
+.hud{position:absolute;z-index:5;bottom:7%;right:5%;padding:10px 14px;border:1px solid #a5eac455;background:#061b13dd;border-radius:13px;color:#d9f7e3;font-size:11px;backdrop-filter:blur(10px)}
+.hud b{color:#9af0b9;font-size:15px;display:block}
+@keyframes beacon{50%{box-shadow:0 0 0 12px #9af0b90a,0 0 28px #9af0b9}}
+.stats{gap:14px;margin:22px 0 34px}
+.stat,.card,.sectionbox{border-radius:20px;border-color:var(--line);box-shadow:var(--shadow);background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--panel) 84%,var(--panel2)))}
+.stat{padding:20px 22px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:90px;height:90px;left:-38px;bottom:-45px;border-radius:50%;background:#8df0b51a}
+.stat strong{font-size:31px}
+.heading{margin:52px 0 18px;align-items:center}
+.heading h2,.section h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.5px}
+.heading h2:after{width:58px;height:4px}
+.heading p{font-size:12px;letter-spacing:.8px;text-transform:uppercase}
+.grid{gap:16px}
+.card{padding:22px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--mint) 65%,var(--line));box-shadow:0 24px 55px #0003,var(--glow)}
+.card h3{font-size:18px}
+.card .tag{font-weight:900;letter-spacing:1.5px}
+.chip{border-radius:999px}
+.section{margin-top:58px;scroll-margin-top:110px}
+.section>h3,.section h3{margin-top:28px}
+.lead{font-size:15px;line-height:2.2;max-width:1000px}
+.toc a{border-radius:999px;padding:7px 13px;transition:.2s}
+.toc a:hover{color:var(--mint);border-color:var(--mint)}
+.tablewrap{border-radius:17px}
+th{font-size:12px;letter-spacing:.3px}
+td{line-height:1.9}
+details{border-radius:15px;padding:15px 18px}
+.note{border-radius:14px;padding:15px 18px;line-height:2}
+.search-panel{border-radius:20px;padding:20px 22px}
+.search-panel input{border-radius:999px;padding:15px 20px}
+pre{border-radius:17px;padding:22px}
+footer{margin-top:35px;padding:38px 20px;background:linear-gradient(180deg,transparent,#0b241c66)}
+.floating-tools{left:22px;bottom:22px}
+.float-btn{border-radius:50%;width:48px;height:48px;background:var(--panel);border-color:var(--mint);color:var(--mint)}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;padding:42px 25px;gap:10px}
+ .hero-copy{text-align:center}.hero p{margin-inline:auto}.hero .actions{justify-content:center}
+ .hero-art{min-height:280px}.greenhouse-visual{max-width:430px}
+}
+@media(max-width:600px){
+ .wrap{padding:15px 13px 90px}.topin{padding:10px 13px;min-height:unset}
+ .hero{padding:35px 17px;border-radius:24px;min-height:unset}
+ .hero h1{font-size:34px}.hero p{font-size:14px}
+ .hero-art{min-height:230px}.greenhouse-visual{width:100%;border-radius:20px}
+ .stats{gap:9px}.stat{padding:14px}.stat strong{font-size:25px}
+ .grid{grid-template-columns:1fr}.card{padding:17px}
+ .heading{margin:38px 0 14px}.section{margin-top:42px}
+ nav a{font-size:11px;padding:6px 10px}
+}
+@media(prefers-reduced-motion:reduce){.sensor-dot{animation:none}}
+
+</style></head>
+<body>
+<header class="top"><div class="progress-track"><div class="progress-bar" id="readingProgress"></div></div><div class="topin">
+<a class="brand" href="#home">VIANA <b>FARHADIEH</b><small>SMART TECHNOLOGY ATLAS</small></a>
+<nav><a href="#home">خانه</a><a href="#greenhouse">گلخانه هوشمند</a><a href="#protocols">پروتکل‌ها</a><a href="#sensors">سنسورها</a><a href="#mcu">میکروکنترلرها</a><a href="#pwm">PWM</a><a href="#glossary">واژه‌نامه</a></nav>
+<button class="tool" id="themeBtn" aria-label="تغییر پوسته">☼ / ☾</button>
+</div></header>
+<main class="wrap" id="home">
+<section class="hero">
+<div class="hero-copy">
+<span class="eyebrow">VIANA FARHADIEH · SMART GREENHOUSE LAB</span>
+<h1>از یک ایده سبز<br>تا <span>یک گلخانه هوشمند</span></h1>
+<p>دانشنامه‌ای مهندسی برای کشف دنیای سنسورها، میکروکنترلرها، ارتباطات صنعتی، اینترنت اشیا و هوش مصنوعی؛ جایی که علم الکترونیک به رشد هوشمند گیاهان کمک می‌کند.</p>
+<div class="actions"><a class="btn primary" href="#greenhouse">ورود به آزمایشگاه گلخانه</a><a class="btn" href="#protocols">کاوش دانشنامه</a></div>
+</div>
+<div class="hero-art" aria-label="تصویر گرافیکی گلخانه هوشمند">
+<div class="greenhouse-visual">
+<div class="greenhouse-label">SMART GREENHOUSE / LIVE SYSTEM</div>
+<div class="sensor-dot one"></div><div class="sensor-dot two"></div><div class="sensor-dot three"></div>
+<div class="plant-row"><i class="plant"></i><i class="plant"></i><i class="plant"></i><i class="plant"></i><i class="plant"></i></div>
+<div class="hud">ENVIRONMENT STATUS<b>OPTIMIZED · 24/7</b></div>
+</div>
+</div>
+</section>
+<section class="search-panel" aria-label="جست‌وجوی دانشنامه">
+<label for="siteSearch">جست‌وجو در تمام دانشنامه</label>
+<input id="siteSearch" type="search" placeholder="مثلاً سنسور دما، ESP32، RS-485 یا PWM..." autocomplete="off">
+<div class="search-meta" id="searchMeta" aria-live="polite">برای پیدا کردن سریع موضوع‌ها، نام قطعه یا فناوری را بنویسید.</div>
+</section>
+<div class="stats">
+<div class="stat"><strong>۴</strong><span>حوزه اصلی دانشنامه</span></div><div class="stat"><strong>۲۰+</strong><span>فناوری و قطعه کلیدی</span></div><div class="stat"><strong>۳</strong><span>لایه طراحی سامانه</span></div><div class="stat"><strong>۱۰۰٪</strong><span>سازگار با موبایل</span></div>
+</div>
+<div class="heading"><h2>نقشه راه دانشنامه</h2><p>از ارتباط تا اندازه‌گیری و کنترل</p></div>
+<div class="grid">
+<a class="card" href="#protocols"><span class="tag">CHAPTER 01</span><h3>پروتکل‌های ارتباطی</h3><p>مبانی انتقال داده، رابط‌های روی برد، شبکه‌های صنعتی و فناوری‌های بی‌سیم.</p><div class="chips"><span class="chip">UART</span><span class="chip">I²C</span><span class="chip">SPI</span><span class="chip">RS-485</span><span class="chip">CAN</span><span class="chip">Wi‑Fi</span><span class="chip">LoRaWAN</span></div></a>
+<a class="card" href="#sensors"><span class="tag">CHAPTER 02</span><h3>سنسورهای گلخانه</h3><p>اندازه‌گیری دما، رطوبت، نور، رطوبت خاک، گازها، CO₂، pH و EC.</p><div class="chips"><span class="chip">SHT40</span><span class="chip">BH1750</span><span class="chip">DS18B20</span><span class="chip">MH-Z19B</span><span class="chip">pH</span></div></a>
+<a class="card" href="#mcu"><span class="tag">CHAPTER 03</span><h3>میکروکنترلرها</h3><p>مقایسه Arduino، ESP32 و STM32 از نظر ورودی‌وخروجی، ارتباطات و توان پردازش.</p><div class="chips"><span class="chip">Arduino Uno</span><span class="chip">Mega</span><span class="chip">ESP32</span><span class="chip">STM32</span></div></a>
+<a class="card" href="#pwm"><span class="tag">CHAPTER 04</span><h3>PWM و کنترل توان</h3><p>چرخه کاری، فرکانس، شکل موج، درایور قدرت، کاربرد در فن، پمپ و LED رشد.</p><div class="chips"><span class="chip">Duty Cycle</span><span class="chip">Frequency</span><span class="chip">MOSFET</span><span class="chip">LEDC</span></div></a>
+</div>
+
+
+<section class="section" id="greenhouse">
+<div class="heading"><h2>آزمایشگاه اختصاصی گلخانه هوشمند ویانا</h2><p>FROM SENSORS TO SMART ACTIONS</p></div>
+<p class="lead">در این بخش، دانش فنی دانشنامه به یک سامانه واقعی تبدیل می‌شود: سنجش شرایط محیط، تصمیم‌گیری هوشمند، کنترل عملگرها و ثبت داده‌ها برای بهینه‌سازی رشد گیاه.</p>
+<div class="grid">
+ <div class="card"><span class="tag">01 · SENSE</span><h3>اندازه‌گیری محیط</h3><p>دما و رطوبت هوا، نور، رطوبت خاک، سطح آب، CO₂ و در صورت نیاز pH و EC به‌صورت دوره‌ای اندازه‌گیری می‌شوند.</p><div class="chips"><span class="chip">SHT40</span><span class="chip">BH1750</span><span class="chip">Soil Moisture</span><span class="chip">SCD40</span></div></div>
+ <div class="card"><span class="tag">02 · PROCESS</span><h3>پردازش و تصمیم‌گیری</h3><p>ESP32 داده‌ها را دریافت می‌کند، با محدوده‌های هدف مقایسه می‌کند، خطاهای سنسورها را بررسی می‌کند و فرمان مناسب می‌سازد.</p><div class="chips"><span class="chip">ESP32</span><span class="chip">Filtering</span><span class="chip">Threshold</span><span class="chip">PID</span></div></div>
+ <div class="card"><span class="tag">03 · ACTUATE</span><h3>کنترل تجهیزات</h3><p>فن، پمپ آبیاری، مه‌پاش، چراغ رشد و دریچه‌ها از طریق درایورهای متناسب و مدارهای ایمن کنترل می‌شوند.</p><div class="chips"><span class="chip">MOSFET</span><span class="chip">Relay</span><span class="chip">PWM</span><span class="chip">Drivers</span></div></div>
+ <div class="card"><span class="tag">04 · CONNECT</span><h3>ارتباط و پایش</h3><p>اطلاعات در نمایشگر یا داشبورد محلی دیده می‌شود و از طریق Wi-Fi، MQTT یا RS-485 قابل انتقال و ثبت است.</p><div class="chips"><span class="chip">Wi-Fi</span><span class="chip">MQTT</span><span class="chip">RS-485</span><span class="chip">Dashboard</span></div></div>
+</div>
+<h3>معماری پیشنهادی سامانه</h3>
+<div class="sectionbox" style="padding:20px">
+ <div class="grid">
+  <div class="card"><h3>لایه ورودی</h3><p>سنسورهای هوا، نور، خاک، آب و گاز</p></div>
+  <div class="card"><h3>لایه کنترل</h3><p>ESP32، ورودی‌های ADC، I²C، UART و منطق کنترلی</p></div>
+  <div class="card"><h3>لایه خروجی</h3><p>درایور قدرت، رله، MOSFET، فن، پمپ و LED</p></div>
+  <div class="card"><h3>لایه نرم‌افزار</h3><p>داشبورد، ثبت داده، هشدار و تحلیل روند</p></div>
+ </div>
+ <p class="note good">جریان کلی: سنسورها ← میکروکنترلر ← منطق تصمیم‌گیری ← درایور قدرت ← تجهیزات؛ سپس داده و وضعیت عملکرد در داشبورد ثبت می‌شود.</p>
+</div>
+<h3>سناریوهای کنترلی نمونه</h3>
+<div class="tablewrap"><table><thead><tr><th>شرط مشاهده‌شده</th><th>تصمیم سامانه</th><th>تجهیزات</th><th>بازخورد</th></tr></thead><tbody>
+<tr><td>افزایش دما از حد هدف</td><td>افزایش تدریجی تهویه</td><td>فن با PWM یا کنترل دور سازگار</td><td>سنسور دما و رطوبت</td></tr>
+<tr><td>کاهش رطوبت خاک</td><td>اجرای آبیاری به‌اندازه نیاز</td><td>پمپ یا شیر برقی</td><td>رطوبت خاک و دبی آب</td></tr>
+<tr><td>نور ناکافی</td><td>روشن‌کردن نور مکمل</td><td>درایور LED رشد</td><td>سنسور PAR یا نور مناسب</td></tr>
+<tr><td>افزایش CO₂ یا رطوبت نامطلوب</td><td>تنظیم تهویه با درنظرگرفتن شرایط</td><td>فن و دریچه</td><td>CO₂، دما و رطوبت</td></tr>
+<tr><td>پایین‌بودن سطح مخزن</td><td>هشدار و جلوگیری از کارکرد خشک پمپ</td><td>شناور یا سنسور سطح</td><td>سطح آب</td></tr>
+</tbody></table></div>
+<h3>هوش مصنوعی چه کمکی می‌کند؟</h3>
+<div class="grid">
+ <div class="card"><h3>پیش‌بینی</h3><p>تحلیل روند دما، رطوبت و نور برای پیش‌بینی تغییرات کوتاه‌مدت محیط.</p></div>
+ <div class="card"><h3>تشخیص ناهنجاری</h3><p>شناسایی داده غیرعادی سنسور، خرابی احتمالی یا رفتار غیرمنتظره تجهیزات.</p></div>
+ <div class="card"><h3>بهینه‌سازی</h3><p>پیشنهاد زمان‌بندی آبیاری، تهویه و نور مکمل بر پایه داده‌های ثبت‌شده و نیاز گیاه.</p></div>
+ <div class="card"><h3>تصمیم انسانی</h3><p>نمایش هشدار و توضیح علت پیشنهاد؛ تصمیم‌های حساس باید قابل بررسی و تأیید اپراتور باشند.</p></div>
+</div>
+<div class="note">هوش مصنوعی جایگزین سنسور کالیبره، طراحی ایمن مدار یا دانش کشاورزی نیست. کیفیت داده، نوع گیاه، مرحله رشد و شرایط اقلیمی باید در تصمیم‌ها لحاظ شوند.</div>
+</section>
+
+<section class="section" id="protocols">
+<div class="heading"><h2>فصل اول | اطلس پروتکل‌های ارتباطی</h2><p>Wired & Wireless Communication</p></div>
+<p class="lead">پروتکل مجموعه‌ای از قواعد برای قالب‌بندی، زمان‌بندی، آدرس‌دهی و تبادل پیام است. رابط فیزیکی مشخص می‌کند سیگنال چگونه روی سیم یا هوا منتقل شود؛ این دو مفهوم را نباید با هم اشتباه گرفت.</p>
+<div class="note">مثال زنجیره ارتباطی: سنسور دما ← زوج‌سیم تابیده (بستر) ← RS‑485 (لایه فیزیکی) ← Modbus RTU (پروتکل پیام) ← کنترل‌کننده گلخانه.</div>
+<div class="toc"><a href="#basics">مفاهیم پایه</a><a href="#wired">سیمی</a><a href="#industrial">صنعتی</a><a href="#wireless">بی‌سیم</a><a href="#compare">مقایسه</a></div>
+<div id="basics"><h3>مفاهیم پایه‌ای که باید بدانیم</h3><div class="grid">
+<div class="card"><h3>سریال و موازی</h3><p>در انتقال سریال، بیت‌ها پشت سر هم روی یک مسیر داده ارسال می‌شوند. در انتقال موازی چند بیت هم‌زمان روی چند خط جداگانه حرکت می‌کنند. ارتباطات مدرن بین دستگاه‌ها عمدتاً سریال‌اند؛ چون کابل ساده‌تر و مشکلات اختلاف زمانی خطوط کمتر است.</p></div>
+<div class="card"><h3>همگام و ناهمگام</h3><p>در ارتباط همگام، خط کلاک زمان نمونه‌برداری را مشخص می‌کند؛ مانند SPI و I²C. در ارتباط ناهمگام، طرفین روی نرخ داده توافق می‌کنند و گیرنده با بیت شروع و زمان‌بندی داخلی همگام می‌شود؛ مانند UART.</p></div>
+<div class="card"><h3>Simplex / Half / Full Duplex</h3><p>یک‌طرفه: فقط ارسال در یک جهت. نیمه‌دوطرفه: ارسال و دریافت نوبتی. تمام‌دوطرفه: ارسال و دریافت هم‌زمان روی مسیرهای جدا یا کانال‌های مستقل.</p></div>
+<div class="card"><h3>سیگنال تک‌سر و تفاضلی</h3><p>در تک‌سر، ولتاژ یک سیم نسبت به زمین سنجیده می‌شود. در تفاضلی، گیرنده اختلاف ولتاژ دو سیم را می‌خواند؛ نویز مشترک روی هر دو خط تا حد زیادی حذف می‌شود. CAN و RS‑485 نمونه‌های مهم‌اند.</p></div>
+</div></div>
+<div id="wired"><h3>رابط‌های سیمی روی برد</h3><div class="tablewrap"><table><thead><tr><th>فناوری</th><th>خطوط اصلی</th><th>همگام‌سازی</th><th>ویژگی و کاربرد</th></tr></thead><tbody>
+<tr><td><b>UART</b></td><td>TX, RX, GND</td><td>ناهمگام</td><td>ساده، نقطه‌به‌نقطه؛ ماژول GPS، بلوتوث و دیباگ</td></tr>
+<tr><td><b>I²C</b></td><td>SDA, SCL</td><td>همگام</td><td>دو سیمه، چنددستگاهی با آدرس؛ سنسور و نمایشگر</td></tr>
+<tr><td><b>SPI</b></td><td>SCK, MOSI, MISO, CS</td><td>همگام</td><td>سرعت بالا، خطوط بیشتر؛ حافظه و نمایشگر</td></tr>
+<tr><td><b>1‑Wire</b></td><td>DATA, GND</td><td>زمان‌بندی اختصاصی</td><td>سیم‌کشی کم؛ حسگرهایی مانند خانواده DS18B20</td></tr>
+<tr><td><b>USB</b></td><td>زوج داده + تغذیه</td><td>سریال بسته‌بندی‌شده</td><td>اتصال میزبان و تجهیزات جانبی</td></tr>
+<tr><td><b>Ethernet</b></td><td>زوج‌های تابیده</td><td>شبکه بسته‌ای</td><td>شبکه محلی پایدار و پرسرعت</td></tr>
+</tbody></table></div></div>
+<div id="industrial"><h3>شبکه‌ها و رابط‌های صنعتی</h3><div class="tablewrap"><table><thead><tr><th>فناوری</th><th>نقش</th><th>نکته طراحی</th><th>کاربرد نمونه</th></tr></thead><tbody>
+<tr><td><b>RS‑485</b></td><td>لایه فیزیکی تفاضلی</td><td>زوج تابیده، ترمینیشن و بایاس متناسب با شبکه</td><td>سنسورهای دوردست گلخانه</td></tr>
+<tr><td><b>Modbus RTU</b></td><td>پروتکل سریال</td><td>معمولاً روی RS‑485؛ آدرس و CRC</td><td>درایو، کنتور و کنترلر</td></tr>
+<tr><td><b>CAN / CAN FD</b></td><td>گذرگاه پیام‌محور</td><td>شناسه پیام، داوری و تشخیص خطا</td><td>خودرو و کنترل توزیع‌شده</td></tr>
+<tr><td><b>Modbus TCP</b></td><td>Modbus روی TCP/IP</td><td>شبکه Ethernet و پیکربندی IP</td><td>تجهیزات مانیتورینگ</td></tr>
+<tr><td><b>PROFINET</b></td><td>اترنت صنعتی</td><td>نیازمند تجهیزات و طراحی سازگار</td><td>اتوماسیون کارخانه</td></tr>
+<tr><td><b>SDI‑12</b></td><td>رابط سنسور محیطی</td><td>سیم‌بندی ساده و مصرف کم</td><td>ایستگاه‌های هواشناسی و خاک</td></tr>
+</tbody></table></div></div>
+<div id="wireless"><h3>ارتباطات بی‌سیم و اینترنت اشیا</h3><div class="grid">
+<div class="card"><h3>Wi‑Fi</h3><p>پهنای باند بالا و اتصال مستقیم به شبکه محلی؛ مصرف انرژی و پیچیدگی شبکه بیشتر از گزینه‌های کم‌مصرف است. مناسب ESP32 و داشبورد محلی.</p></div>
+<div class="card"><h3>Bluetooth Low Energy</h3><p>ارتباط کوتاه‌برد و کم‌مصرف؛ مناسب راه‌اندازی، پیکربندی و تبادل داده با تلفن همراه.</p></div>
+<div class="card"><h3>Zigbee / Thread</h3><p>شبکه‌های کم‌مصرف چندگرهی؛ برای سنسورهای پراکنده مناسب‌اند و به طراحی شبکه و سازگاری تجهیزات نیاز دارند.</p></div>
+<div class="card"><h3>LoRa / LoRaWAN</h3><p>برد زیاد و نرخ داده پایین؛ برای ارسال اندازه‌گیری‌های دوره‌ای از نقاط دوردست مناسب است، نه انتقال تصویر یا داده حجیم.</p></div>
+<div class="card"><h3>Cellular / NB‑IoT</h3><p>اتصال از طریق شبکه اپراتور؛ پوشش، هزینه اشتراک و دسترس‌پذیری شبکه باید بررسی شود.</p></div>
+<div class="card"><h3>MQTT</h3><p>پروتکل پیام‌رسانی سبک مبتنی بر الگوی انتشار/اشتراک؛ اغلب روی TCP/IP و برای تله‌متری اینترنت اشیا استفاده می‌شود.</p></div>
+</div></div>
+<div id="compare"><h3>مقایسه سریع فناوری‌ها</h3><div class="searchrow"><input id="protocolSearch" placeholder="جست‌وجو در جدول پروتکل‌ها…"></div>
+<div class="tablewrap"><table id="protocolTable"><thead><tr><th>نام</th><th>نوع</th><th>برد/مقیاس معمول</th><th>مزیت اصلی</th><th>محدودیت اصلی</th></tr></thead><tbody>
+<tr><td>UART</td><td>سیمی، سریال</td><td>کوتاه، نقطه‌به‌نقطه</td><td>سادگی</td><td>بدون آدرس‌دهی چندگرهی ذاتی</td></tr>
+<tr><td>I²C</td><td>سیمی، همگام</td><td>روی برد</td><td>دو سیم و آدرس‌دهی</td><td>حساس به ظرفیت و طول سیم</td></tr>
+<tr><td>SPI</td><td>سیمی، همگام</td><td>روی برد</td><td>سرعت بالا</td><td>خط CS برای هر وسیله</td></tr>
+<tr><td>RS‑485</td><td>فیزیکی تفاضلی</td><td>کابل طولانی‌تر</td><td>مقاومت در برابر نویز</td><td>به طراحی باس و ترمینیشن نیاز دارد</td></tr>
+<tr><td>CAN</td><td>گذرگاه تفاضلی</td><td>شبکه کنترل</td><td>داوری و تشخیص خطا</td><td>پیکربندی و نرخ/طول وابسته به هم</td></tr>
+<tr><td>Wi‑Fi</td><td>بی‌سیم</td><td>محلی</td><td>سرعت و زیرساخت فراگیر</td><td>مصرف انرژی</td></tr>
+<tr><td>BLE</td><td>بی‌سیم</td><td>نزدیک</td><td>کم‌مصرف</td><td>پهنای باند و برد محدودتر</td></tr>
+<tr><td>LoRaWAN</td><td>بی‌سیم کم‌توان</td><td>دوربرد</td><td>برد زیاد</td><td>نرخ داده پایین</td></tr>
+<tr><td>MQTT</td><td>لایه کاربرد</td><td>روی IP</td><td>سبک و مناسب تله‌متری</td><td>نیازمند Broker و شبکه IP</td></tr>
+</tbody></table></div></div>
+<div class="note good">نکته طراحی: اعداد سرعت و برد به کابل، نرخ داده، توپولوژی، نویز، توان فرستنده، آنتن و مقررات محلی وابسته‌اند. برای طراحی نهایی، دیتاشیت و استاندارد همان فناوری را بررسی کنید.</div>
+</section>
+
+<section class="section" id="sensors">
+<div class="heading"><h2>فصل دوم | سنسورهای گلخانه هوشمند</h2><p>Measure → Process → Control</p></div>
+<p class="lead">سنسور کمیت فیزیکی یا شیمیایی را به سیگنال قابل اندازه‌گیری تبدیل می‌کند. انتخاب سنسور فقط بر اساس نام یا قیمت نیست؛ محدوده، دقت، زمان پاسخ، کالیبراسیون، شرایط محیطی و رابط الکتریکی اهمیت دارند.</p>
+<div class="toc"><a href="#air">هوا و اقلیم</a><a href="#light">نور</a><a href="#soil">خاک و آب</a><a href="#gas">گاز و کیفیت هوا</a><a href="#sensor-layout">جانمایی</a></div>
+<h3 id="air">دما و رطوبت هوا</h3><div class="tablewrap"><table><thead><tr><th>سنسور</th><th>اندازه‌گیری</th><th>رابط</th><th>نکته انتخاب</th></tr></thead><tbody>
+<tr><td><b>DHT11</b></td><td>دما و رطوبت</td><td>دیجیتال اختصاصی</td><td>اقتصادی و آموزشی؛ دقت و محدوده محدودتر</td></tr>
+<tr><td><b>SHT20 / SHT31</b></td><td>دما و رطوبت</td><td>I²C</td><td>گزینه مناسب‌تر برای پایش محیط</td></tr>
+<tr><td><b>SHT40 / SHT45</b></td><td>دما و رطوبت</td><td>I²C</td><td>نسل دقیق‌تر؛ نصب با محافظ مناسب</td></tr>
+<tr><td><b>DS18B20</b></td><td>دما</td><td>1‑Wire</td><td>مناسب دمای آب، مخزن یا ناحیه ریشه با پروب ضدآب معتبر</td></tr>
+<tr><td><b>NTC</b></td><td>دما</td><td>آنالوگ + تقسیم مقاومتی</td><td>اقتصادی؛ نیازمند خطی‌سازی و کالیبراسیون</td></tr>
+<tr><td><b>PT100 / PT1000</b></td><td>دما</td><td>RTD با مدار اندازه‌گیری</td><td>پایداری خوب؛ نیازمند مدار دقیق و سیم‌بندی مناسب</td></tr>
+</tbody></table></div>
+<h3 id="light">نور و تابش</h3><div class="grid">
+<div class="card"><h3>BH1750</h3><p>سنسور دیجیتال شدت روشنایی بر حسب لوکس؛ مناسب پایش روشنایی عمومی. لوکس معادل PPFD نیست و برای نور رشد حرفه‌ای باید سنسور PAR/PPFD در نظر گرفته شود.</p><div class="chips"><span class="chip">I²C</span><span class="chip">Lux</span></div></div>
+<div class="card"><h3>TSL2561</h3><p>اندازه‌گیری نور با کانال‌های طیفی؛ خروجی دیجیتال و محاسبه روشنایی. برای نورسنجی دقیق گیاه، پاسخ طیفی و کالیبراسیون بررسی شود.</p><div class="chips"><span class="chip">I²C</span><span class="chip">Light</span></div></div>
+<div class="card"><h3>سنسور PAR</h3><p>اندازه‌گیری شار فوتونی فتوسنتزی (PPFD) در محدوده مرتبط با فتوسنتز؛ برای تنظیم چراغ رشد و محاسبه DLI مناسب‌تر است.</p></div>
+</div>
+<h3 id="soil">خاک، آب و محلول غذایی</h3><div class="tablewrap"><table><thead><tr><th>سنسور</th><th>کمیت</th><th>خروجی/رابط</th><th>ملاحظات</th></tr></thead><tbody>
+<tr><td>خازنی رطوبت خاک</td><td>رطوبت نسبی خاک</td><td>آنالوگ</td><td>از نوع مقاومتی ارزان در برابر خوردگی مقاوم‌تر است؛ کالیبراسیون برای نوع خاک لازم است.</td></tr>
+<tr><td>TEROS / سنسورهای حرفه‌ای خاک</td><td>رطوبت حجمی، دما و گاهی EC</td><td>بسته به مدل</td><td>دقت و پایداری بهتر، هزینه بالاتر</td></tr>
+<tr><td>pH Probe + مدار</td><td>اسیدیته محلول</td><td>آنالوگ/ماژول</td><td>نیازمند کالیبراسیون با محلول بافر و نگهداری الکترود</td></tr>
+<tr><td>EC Probe</td><td>هدایت الکتریکی محلول</td><td>مدار اختصاصی</td><td>برای برآورد غلظت یونی؛ جبران دمایی اهمیت دارد</td></tr>
+<tr><td>Ultrasonic</td><td>فاصله سطح آب</td><td>پالس دیجیتال</td><td>نصب عمودی و توجه به کف مخزن، بخار و ناحیه کور</td></tr>
+<tr><td>فلو سنسور</td><td>دبی آب</td><td>پالس</td><td>برای تشخیص جریان و پایش آبیاری؛ نیازمند کالیبراسیون</td></tr>
+</tbody></table></div>
+<h3 id="gas">گازها و کیفیت هوا</h3><div class="grid">
+<div class="card"><h3>MH‑Z19B</h3><p>سنسور CO₂ با روش NDIR؛ معمولاً خروجی UART و PWM دارد. تهویه و پایش غلظت دی‌اکسیدکربن از کاربردهای آن است.</p></div>
+<div class="card"><h3>SCD30 / SCD40</h3><p>خانواده سنسورهای CO₂ مبتنی بر فناوری نوری همراه با اندازه‌گیری دما و رطوبت در مدل‌های مربوط؛ رابط و محدوده را از دیتاشیت بررسی کنید.</p></div>
+<div class="card"><h3>MQ‑135</h3><p>حسگر نیمه‌رسانا برای پاسخ به برخی گازها و تغییرات کیفیت هوا؛ خروجی آن اختصاصی و انتخابی برای یک گاز نیست و بدون کالیبراسیون، عدد دقیق غلظت محسوب نمی‌شود.</p></div>
+</div>
+<h3 id="sensor-layout">جانمایی سنسورها در گلخانه</h3><div class="grid">
+<div class="card"><h3>ارتفاع ناحیه گیاه</h3><p>سنسور دما و رطوبت هوا را نزدیک ناحیه رشد گیاه نصب کنید، نه چسبیده به سقف یا خروجی مستقیم فن.</p></div>
+<div class="card"><h3>نور</h3><p>سنسور نور در موقعیتی با میدان دید مناسب و بدون سایه ناخواسته قرار گیرد. برای مقایسه نقاط، چند محل نمونه‌برداری کنید.</p></div>
+<div class="card"><h3>خاک</h3><p>پروب رطوبت در عمق مؤثر ریشه و در فاصله مناسب از قطره‌چکان نصب شود؛ یک نقطه ممکن است نماینده کل بستر نباشد.</p></div>
+<div class="card"><h3>CO₂</h3><p>سنسور در محل دارای جریان هوای نماینده نصب شود و از بازدم مستقیم افراد، پنجره و خروجی فن دور باشد.</p></div>
+</div>
+<div class="note">برای هر سنسور، یک شناسنامه شامل محدوده اندازه‌گیری، دقت، ولتاژ تغذیه، رابط، زمان پاسخ، روش کالیبراسیون، محل نصب و برنامه نگهداری تهیه کنید.</div>
+</section>
+
+<section class="section" id="mcu">
+<div class="heading"><h2>فصل سوم | انتخاب میکروکنترلر</h2><p>The controller is the system brain</p></div>
+<p class="lead">میکروکنترلر داده سنسورها را می‌خواند، آن‌ها را پردازش می‌کند، منطق کنترلی را اجرا می‌کند و به عملگرها فرمان می‌دهد. انتخاب برد باید بر اساس تعداد ورودی‌وخروجی، رابط‌ها، حافظه، توان پردازش، مصرف، ارتباط شبکه و قابلیت توسعه باشد.</p>
+<div class="grid">
+<div class="card"><span class="tag">ENTRY LEVEL</span><h3>Arduino Uno</h3><p>برد آموزشی ساده با اکوسیستم گسترده؛ مناسب نمونه اولیه کوچک و یادگیری ورودی/خروجی. برای Wi‑Fi به ماژول یا برد کمکی نیاز دارد.</p><div class="chips"><span class="chip">آموزشی</span><span class="chip">ساده</span><span class="chip">I²C/SPI/UART</span></div></div>
+<div class="card"><span class="tag">MORE I/O</span><h3>Arduino Mega</h3><p>پایه‌های ورودی‌وخروجی و رابط‌های سریال بیشتری نسبت به Uno؛ مناسب پروژه‌ای با تعداد سنسور و ماژول زیاد. ارتباط بی‌سیم داخلی ندارد.</p><div class="chips"><span class="chip">I/O بیشتر</span><span class="chip">چند UART</span></div></div>
+<div class="card"><span class="tag">CONNECTED IoT</span><h3>ESP32</h3><p>خانواده‌ای از میکروکنترلرها با Wi‑Fi و Bluetooth در بسیاری از مدل‌ها، PWM و رابط‌های متنوع؛ گزینه مناسب برای نمونه اولیه گلخانه متصل.</p><div class="chips"><span class="chip">Wi‑Fi</span><span class="chip">Bluetooth</span><span class="chip">PWM</span></div></div>
+<div class="card"><span class="tag">ADVANCED CONTROL</span><h3>STM32</h3><p>خانواده گسترده مبتنی بر ARM با گزینه‌های متنوع پردازش، تایمر، ADC و رابط‌های صنعتی؛ انتخاب مدل و ابزار توسعه به سطح پروژه بستگی دارد.</p><div class="chips"><span class="chip">Timers</span><span class="chip">ADC</span><span class="chip">Advanced</span></div></div>
+</div>
+<div class="tablewrap"><table><thead><tr><th>معیار</th><th>Uno</th><th>Mega</th><th>ESP32</th><th>STM32</th></tr></thead><tbody>
+<tr><td>سطح مناسب</td><td>آموزشی/ساده</td><td>متوسط با I/O زیاد</td><td>IoT و کنترل متصل</td><td>کنترل و پردازش متنوع</td></tr>
+<tr><td>Wi‑Fi داخلی</td><td>خیر</td><td>خیر</td><td>در بسیاری از مدل‌ها</td><td>بسته به مدل/ماژول</td></tr>
+<tr><td>Bluetooth</td><td>خیر</td><td>خیر</td><td>در بسیاری از مدل‌ها</td><td>بسته به مدل/ماژول</td></tr>
+<tr><td>توسعه‌پذیری</td><td>شیلدها و ماژول‌ها</td><td>پایه‌های بیشتر</td><td>شبکه و بی‌سیم</td><td>تنوع زیاد خانواده</td></tr>
+<tr><td>نکته مهم</td><td>منابع محدودتر</td><td>ابعاد بزرگ‌تر</td><td>سطح منطقی غالباً 3.3V</td><td>تنوع زیاد؛ دیتاشیت مدل ضروری</td></tr>
+</tbody></table></div>
+<h3>پیشنهاد معماری برای گلخانه آموزشی</h3>
+<div class="grid">
+<div class="card"><h3>لایه حس‌کردن</h3><p>SHT40 برای دما/رطوبت، BH1750 برای نور، سنسور خازنی خاک و سنسور سطح آب؛ هر کدام با رابط مناسب.</p></div>
+<div class="card"><h3>لایه پردازش</h3><p>ESP32 برای خواندن سنسورها، اجرای منطق کنترلی، ثبت داده و ارتباط Wi‑Fi؛ در صورت نیاز، توسعه با RS‑485.</p></div>
+<div class="card"><h3>لایه عملگر</h3><p>فن، پمپ، مه‌پاش و چراغ رشد از طریق درایور مناسب، MOSFET یا رله متناسب با نوع بار کنترل شوند.</p></div>
+<div class="card"><h3>لایه پایش</h3><p>نمایشگر محلی، داشبورد وب یا MQTT برای مشاهده داده‌ها، هشدارها و ثبت روند تغییرات.</p></div>
+</div>
+<div class="note">پایه GPIO میکروکنترلر برای تغذیه مستقیم موتور، پمپ یا چراغ پرقدرت طراحی نشده است. بارها باید از درایور و منبع تغذیه مناسب استفاده کنند و زمین مشترک/ایزولاسیون طبق طراحی رعایت شود.</div>
+</section>
+
+<section class="section" id="pwm">
+<div class="heading"><h2>فصل چهارم | PWM؛ مدولاسیون پهنای پالس</h2><p>Pulse Width Modulation</p></div>
+<p class="lead">PWM روشی برای کنترل توان متوسط بار با تغییر نسبت زمان روشن‌بودن به کل دوره است. خروجی دیجیتال سریع بین سطح HIGH و LOW جابه‌جا می‌شود؛ در نتیجه بار، میانگین انرژی متفاوتی دریافت می‌کند.</p>
+<div class="toc"><a href="#pwm-sim">شبیه‌ساز</a><a href="#duty">Duty Cycle</a><a href="#freq">فرکانس</a><a href="#drivers">درایورها</a><a href="#pwm-greenhouse">کاربرد گلخانه</a><a href="#code">کدنویسی</a></div>
+<h3 id="pwm-sim">شبیه‌ساز تعاملی PWM</h3>
+<div class="sectionbox sim">
+<div><div class="control"><label>چرخه کاری <b><span id="dutyValue">50</span>%</b></label><input type="range" id="dutySlider" min="0" max="100" value="50"></div>
+<div class="control" style="margin-top:10px"><label>فرکانس <b><span id="freqValue">1000</span> Hz</b></label><input type="range" id="freqSlider" min="100" max="25000" step="100" value="1000"></div>
+<p class="lead">با تغییر Duty، نسبت زمان HIGH در هر دوره تغییر می‌کند. فرکانس، تعداد دوره‌ها در هر ثانیه است.</p></div>
+<div><div class="wave"><div class="pulse" id="pulse"></div></div><div class="metrics" style="margin-top:12px"><div class="metric"><b id="vavg">6.00 V</b><small>ولتاژ میانگین (۱۲V)</small></div><div class="metric"><b id="ton">0.50 ms</b><small>زمان روشن Ton</small></div><div class="metric"><b id="toff">0.50 ms</b><small>زمان خاموش Toff</small></div></div></div>
+</div>
+<h3 id="duty">Duty Cycle و فرمول‌ها</h3>
+<p>چرخه کاری درصدی از هر دوره است که خروجی روشن (HIGH) می‌ماند. اگر دوره تناوب برابر T و زمان روشن برابر Ton باشد:</p>
+<div class="sectionbox"><p dir="ltr" style="text-align:center;font-weight:800;color:var(--mint)">D(%) = (Ton / T) × 100</p><p dir="ltr" style="text-align:center;font-weight:800;color:var(--mint)">T = 1 / f</p><p dir="ltr" style="text-align:center;font-weight:800;color:var(--mint)">Vavg ≈ D × Vhigh</p></div>
+<div class="tablewrap"><table><thead><tr><th>Duty</th><th>معنی</th><th>میانگین با منبع ۱۲V</th><th>نمونه گلخانه</th></tr></thead><tbody>
+<tr><td>۰٪</td><td>همیشه خاموش</td><td>۰V</td><td>فن خاموش</td></tr><tr><td>۲۵٪</td><td>یک‌چهارم روشن</td><td>۳V</td><td>نور مکمل کم</td></tr><tr><td>۵۰٪</td><td>نصف زمان روشن</td><td>۶V</td><td>فن با توان متوسط تقریبی</td></tr><tr><td>۷۵٪</td><td>سه‌چهارم روشن</td><td>۹V</td><td>تهویه بیشتر</td></tr><tr><td>۱۰۰٪</td><td>همیشه روشن</td><td>۱۲V</td><td>حداکثر فرمان</td></tr>
+</tbody></table></div>
+<div class="note">ولتاژ لحظه‌ای PWM همچنان بین صفر و ولتاژ منبع تغییر می‌کند؛ مقدار Vavg یک میانگین زمانی است. رفتار واقعی موتور، LED و پمپ الزاماً خطی با Duty نیست.</div>
+<h3 id="freq">فرکانس چه نقشی دارد؟</h3>
+<p>فرکانس تعداد دوره‌های PWM در هر ثانیه است. Duty عمدتاً نسبت زمان روشن و در نتیجه توان متوسط را تعیین می‌کند؛ فرکانس روی سوسو، صدای موتور، ریپل، تلفات سوئیچینگ و تفکیک‌پذیری اثر دارد.</p>
+<div class="tablewrap"><table><thead><tr><th>بار</th><th>بازه/مقدار نمونه</th><th>ملاحظه</th></tr></thead><tbody>
+<tr><td>LED</td><td>حدود ۱ تا ۲۵kHz</td><td>انتخاب بر اساس درایور و جلوگیری از سوسو</td></tr><tr><td>فن ۴ سیمه PWM</td><td>معمولاً حدود ۲۵kHz</td><td>مشخصات سازنده فن ملاک است</td></tr><tr><td>موتور DC و پمپ کوچک</td><td>حدود ۱۰ تا ۲۰kHz در بسیاری از طراحی‌ها</td><td>تلفات و صدای موتور بررسی شود</td></tr><tr><td>سروو موقعیت‌نما</td><td>اغلب حدود ۵۰Hz</td><td>پهنای پالس فرمان، نه دیمر توان معمولی</td></tr><tr><td>گرمکن AC با SSR</td><td>کنترل زمانی کند</td><td>رله مکانیکی یا SSR برای PWM سریع نیست</td></tr>
+</tbody></table></div>
+<h3 id="drivers">قطعات جانبی و درایور قدرت</h3>
+<div class="tablewrap"><table><thead><tr><th>قطعه</th><th>وظیفه</th><th>چه زمانی؟</th></tr></thead><tbody>
+<tr><td>MOSFET Logic‑Level</td><td>کلیدزنی بار DC</td><td>فن، پمپ یا LED پرقدرت</td></tr><tr><td>مقاومت Gate و Pull‑down</td><td>کنترل شارژ گیت و خاموشی مطمئن</td><td>درایو گیت MOSFET</td></tr><tr><td>دیود Flyback</td><td>مهار ولتاژ برگشتی سیم‌پیچ</td><td>موتور، پمپ و شیر برقی DC</td></tr><tr><td>Gate Driver</td><td>شارژ/تخلیه سریع گیت</td><td>فرکانس یا جریان گیت بالا</td></tr><tr><td>H‑Bridge</td><td>کنترل جهت و سرعت موتور</td><td>موتور دوطرفه دریچه</td></tr><tr><td>درایور LED جریان ثابت</td><td>تنظیم ایمن جریان LED</td><td>چراغ رشد پرقدرت</td></tr><tr><td>اپتوکوپلر/ایزولاتور</td><td>جداسازی مدار فرمان و قدرت</td><td>اختلاف زمین یا نویز بالا</td></tr></tbody></table></div>
+<div class="note">هشدار ایمنی: رله مکانیکی را با PWM سریع قطع‌و‌وصل نکنید. پایه میکروکنترلر فقط سیگنال فرمان می‌دهد؛ موتور، پمپ و چراغ باید از منبع و درایور مناسب تغذیه شوند. کار با برق شهر فقط با طراحی ایمن و نظارت متخصص انجام شود.</div>
+<h3 id="pwm-greenhouse">کاربرد PWM در گلخانه</h3><div class="tablewrap"><table><thead><tr><th>بخش</th><th>نحوه استفاده</th><th>بازخورد سنسور</th><th>سخت‌افزار</th></tr></thead><tbody>
+<tr><td>LED رشد</td><td>تنظیم شدت نور مکمل</td><td>PAR/PPFD</td><td>درایور LED با ورودی Dim</td></tr><tr><td>فن تهویه</td><td>تنظیم سرعت متناسب با اقلیم</td><td>SHT، CO₂</td><td>فن PWM یا MOSFET</td></tr><tr><td>پمپ آبیاری DC</td><td>کنترل دبی و شروع نرم</td><td>رطوبت خاک/فلو</td><td>MOSFET و دیود مناسب</td></tr><tr><td>پمپ کود</td><td>تنظیم تزریق</td><td>EC و pH</td><td>درایور موتور</td></tr><tr><td>مه‌پاش</td><td>تنظیم میزان مه</td><td>دما و رطوبت</td><td>ماژول سازگار با PWM</td></tr><tr><td>دریچه و پرده</td><td>کنترل موقعیت یا سرعت</td><td>دما و نور</td><td>سروو یا H‑Bridge</td></tr></tbody></table></div>
+<h3 id="code">نمونه کد ESP32 (Arduino Core 3.x)</h3>
+<pre><code>const int FAN_PIN = 5;
+const int FREQ = 25000;  // 25 kHz
+const int RES = 10;      // 10-bit: 0..1023
+
+void setup() {
+  ledcAttach(FAN_PIN, FREQ, RES);
+}
+
+void loop() {
+  float temperature = readTemperature(); // replace with sensor code
+  float duty = constrain((temperature - 24.0) / 8.0, 0.0, 1.0);
+
+  if (duty > 0 && duty < 0.20) duty = 0.20;
+  ledcWrite(FAN_PIN, (int)(duty * 1023));
+  delay(2000);
+}</code></pre>
+<h3>پرسش‌های کلیدی</h3>
+<details><summary>Duty Cycle و فرکانس چه تفاوتی دارند؟</summary><p>Duty نسبت روشن‌بودن در هر دوره و عامل اصلی کنترل میانگین توان است. فرکانس تعداد دوره‌ها در ثانیه است و روی سوسو، صدا، ریپل و تلفات اثر می‌گذارد.</p></details>
+<details><summary>PWM پنجاه درصد روی منبع ۱۲ ولت چه میانگینی دارد؟</summary><p>در مدل ایده‌آل، میانگین ولتاژ ۶ ولت است؛ اما ولتاژ لحظه‌ای همچنان صفر یا ۱۲ ولت است.</p></details>
+<details><summary>آیا می‌توان پمپ ۱۲ ولت را مستقیم به ESP32 وصل کرد؟</summary><p>خیر. پایه GPIO برای تغذیه پمپ نیست. باید از درایور قدرت مناسب، منبع تغذیه مستقل و حفاظت بار القایی استفاده شود.</p></details>
+</section>
+
+<section class="section" id="glossary">
+<div class="heading"><h2>واژه‌نامه مهندسی</h2><p>اصطلاحات پرکاربرد</p></div>
+<div class="tablewrap"><table><thead><tr><th>اصطلاح</th><th>معنی</th><th>توضیح کوتاه</th></tr></thead><tbody>
+<tr><td>GPIO</td><td>ورودی/خروجی عمومی</td><td>پایه قابل برنامه‌ریزی میکروکنترلر</td></tr><tr><td>ADC</td><td>مبدل آنالوگ به دیجیتال</td><td>تبدیل ولتاژ آنالوگ به عدد</td></tr><tr><td>PWM</td><td>مدولاسیون پهنای پالس</td><td>کنترل توان با تغییر Duty Cycle</td></tr><tr><td>UART</td><td>فرستنده/گیرنده سریال ناهمگام</td><td>ارتباط سریال با TX و RX</td></tr><tr><td>Baud Rate</td><td>نرخ نماد</td><td>تعداد نماد در ثانیه؛ در UART معمولاً با نرخ بیت برابر در نظر گرفته می‌شود</td></tr><tr><td>PPFD</td><td>چگالی شار فوتونی فتوسنتزی</td><td>اندازه‌گیری نور مؤثر در فتوسنتز</td></tr><tr><td>DLI</td><td>انتگرال نور روزانه</td><td>مجموع فوتون دریافتی گیاه در یک روز</td></tr><tr><td>NDIR</td><td>فروسرخ غیرپاشنده</td><td>روش رایج اندازه‌گیری CO₂</td></tr><tr><td>MQTT</td><td>پروتکل پیام‌رسانی سبک</td><td>الگوی انتشار/اشتراک برای IoT</td></tr><tr><td>EMI</td><td>تداخل الکترومغناطیسی</td><td>نویز ناشی از میدان‌های الکترومغناطیسی</td></tr></tbody></table></div>
+</section>
+<div class="note good">این دانشنامه یک بازطراحی آموزشی مستقل بر پایه موضوعات و سرفصل‌های سایت مرجع است. پیش از ساخت مدار واقعی، مشخصات دقیق مدل قطعه، دیتاشیت، ولتاژهای منطقی و الزامات ایمنی را بررسی کنید.</div>
+</main>
+<div class="floating-tools" aria-label="ابزارهای سریع">
+<button class="float-btn" id="topBtn" title="رفتن به بالای صفحه" aria-label="رفتن به بالای صفحه">↑</button>
+<button class="float-btn" id="printBtn" title="چاپ دانشنامه" aria-label="چاپ دانشنامه">⎙</button>
+</div>
+<footer>طراحی و تدوین: <b>ویانا فرهادیه</b> · دانشنامه فناوری گلخانه هوشمند · 2026</footer>
+<script>
+const root=document.documentElement;
+document.getElementById('themeBtn').addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light'});
+const d=document.getElementById('dutySlider'),f=document.getElementById('freqSlider');
+function update(){let duty=+d.value, freq=+f.value, T=1000/f, ton=T*duty/100, toff=T-ton;
+document.getElementById('dutyValue').textContent=duty;
+document.getElementById('freqValue').textContent=freq;
+document.getElementById('vavg').textContent=(12*duty/100).toFixed(2)+' V';
+document.getElementById('ton').textContent=ton.toFixed(3)+' ms';
+document.getElementById('toff').textContent=toff.toFixed(3)+' ms';
+document.getElementById('pulse').style.width=duty+'%';
+}d.addEventListener('input',update);f.addEventListener('input',update);update();
+document.getElementById('protocolSearch').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('#protocolTable tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')});
+const links=[...document.querySelectorAll('nav a')];const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}}),{rootMargin:'-25% 0px -65% 0px'});['home','greenhouse','protocols','sensors','mcu','pwm','glossary'].forEach(id=>{let el=document.getElementById(id);if(el)obs.observe(el)});
+
+// ابزارهای نسخه حرفه‌ای
+const searchBox=document.getElementById('siteSearch');
+const searchMeta=document.getElementById('searchMeta');
+const searchable=[...document.querySelectorAll('.card, .tablewrap tbody tr, details')];
+searchBox?.addEventListener('input',()=>{
+ const q=searchBox.value.trim().toLocaleLowerCase('fa');
+ let hits=0;
+ searchable.forEach(el=>{
+   const match=!q || el.innerText.toLocaleLowerCase('fa').includes(q);
+   el.hidden=!match;
+   if(q && match) hits++;
+ });
+ searchMeta.textContent=!q?'برای پیدا کردن سریع موضوع‌ها، نام قطعه یا فناوری را بنویسید.':
+   (hits?`${hits} نتیجه مرتبط پیدا شد.`:'نتیجه‌ای پیدا نشد؛ عبارت دیگری را امتحان کنید.');
+});
+document.getElementById('topBtn')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('printBtn')?.addEventListener('click',()=>window.print());
+const progress=document.getElementById('readingProgress');
+function updateProgress(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+}
+window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+document.querySelectorAll('pre').forEach(block=>{
+ const btn=document.createElement('button');
+ btn.className='copy-code';btn.type='button';btn.textContent='کپی کد';
+ btn.addEventListener('click',async()=>{
+   const code=block.querySelector('code')?.innerText || block.innerText;
+   try{await navigator.clipboard.writeText(code);btn.textContent='کپی شد ✓';}
+   catch{btn.textContent='کپی ممکن نیست';}
+   setTimeout(()=>btn.textContent='کپی کد',1600);
+ });
+ block.appendChild(btn);
+});
+try{
+ const savedTheme=localStorage.getItem('viana-theme');
+ if(savedTheme) root.dataset.theme=savedTheme;
+ document.getElementById('themeBtn').addEventListener('click',()=>localStorage.setItem('viana-theme',root.dataset.theme));
+}catch(e){}
+
+</script>
+</body></html>
