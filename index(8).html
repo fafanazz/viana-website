@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a14">
+<meta name="description" content="دانشنامه جامع مهندسی گلخانه هوشمند؛ سنسورها، میکروکنترلرها، پروتکل‌های ارتباطی، PWM، عملگرها و هوش مصنوعی">
+<title>آزمایشگاه گلخانه هوشمند | ویانا فرهادیه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#061712;--panel:#0b241c;--panel2:#103126;--line:#28503f;--txt:#eff8ef;--muted:#a7c5b1;--mint:#8df0b5;--gold:#f4d58a;--blue:#8bd8df;--shadow:0 20px 55px #0005}
+[data-theme="light"]{--bg:#f3f7f1;--panel:#fff;--panel2:#eaf2e7;--line:#d5e3d1;--txt:#172b20;--muted:#5c7564;--mint:#16834f;--gold:#9c6b13;--blue:#087e91;--shadow:0 12px 35px #1b412014}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{margin:0;background:radial-gradient(ellipse 70% 45% at 100% -5%,#2e8c5a25,transparent 70%),var(--bg);color:var(--txt);font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.top{max-width:1350px;margin:auto;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.brand{font-weight:900;white-space:nowrap}.brand b{color:var(--mint)}.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);direction:ltr;line-height:1.2}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin-right:auto}nav a,.tool{padding:7px 11px;border:1px solid transparent;border-radius:20px;color:var(--muted);font-size:12px}nav a:hover,nav a.active,.tool:hover{background:var(--panel2);border-color:var(--line);color:var(--txt)}
+.tool{background:var(--panel);cursor:pointer}
+.wrap{max-width:1350px;margin:auto;padding:25px 22px 80px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding:55px 5%;border:1px solid #76dca43b;border-radius:30px;background:linear-gradient(120deg,#061a13f5,#0c2c20ed 60%,#143d2ce8);box-shadow:var(--shadow);overflow:hidden}
+.eyebrow,.tag{color:var(--mint);font-size:11px;letter-spacing:1px;font-weight:800}.eyebrow{display:inline-block;border:1px solid #8df0b566;border-radius:30px;padding:5px 13px}
+h1{font-size:clamp(32px,5vw,58px);line-height:1.45;margin:14px 0;color:#f1fff4}h1 span{color:#9af0b9}.hero p{color:#c0d8c8;max-width:720px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-block;padding:10px 18px;border:1px solid var(--line);border-radius:25px;background:var(--panel2);font-weight:800;font-size:13px}.btn.primary{background:linear-gradient(120deg,#9af0b9,#5bd79b);color:#06241b;border-color:transparent}
+.art{min-height:280px;border:1px solid #9af0b94d;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#163d2c,#071b14 70%);position:relative;overflow:hidden}
+.art:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#b2ffd41b 0 1px,transparent 1px 50%);background-size:30px 30px}
+.green{font-size:100px;filter:drop-shadow(0 12px 18px #0008);z-index:1}.art-label{position:absolute;top:15px;right:18px;color:#d8ffe4;font-size:11px;letter-spacing:2px}.art-foot{position:absolute;bottom:14px;left:14px;background:#061b13dd;padding:8px 12px;border-radius:12px;color:#d9f7e3;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 35px}.stat,.card,.panel{background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--panel) 84%,var(--panel2)));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.stat strong{display:block;color:var(--mint);font-size:27px}.stat span{color:var(--muted);font-size:12px}
+.search{margin:20px 0;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px}.search label{font-weight:900;display:block}.search input{width:100%;margin-top:8px;padding:12px 15px;border-radius:25px;border:1px solid var(--line);background:var(--panel2);color:var(--txt)}#searchMeta{font-size:12px;color:var(--muted)}
+.section{margin-top:55px;scroll-margin-top:110px}.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}.heading h2{margin:0;font-size:clamp(22px,3vw,30px)}.heading p{margin:0;color:var(--muted);font-size:11px;letter-spacing:1px}
+.lead{color:var(--muted);max-width:1050px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{transition:.2s}.card:hover{transform:translateY(-3px);border-color:var(--mint)}.card h3{margin:4px 0;font-size:18px}.card p{color:var(--muted);font-size:14px;margin:5px 0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.toc a{font-size:12px;padding:5px 11px;border:1px solid var(--line);border-radius:20px;background:var(--panel2);color:var(--muted)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px;margin:15px 0;background:var(--panel);box-shadow:var(--shadow)}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--mint);background:var(--panel2);white-space:nowrap}tbody tr:hover{background:var(--panel2)}tr:last-child td{border:0}
+.note{padding:13px 16px;margin:15px 0;border-right:3px solid var(--gold);border-radius:12px;background:#f4c66b10;color:var(--muted)}.note.good{border-color:var(--mint);background:#55e0b10d}
+details{padding:12px 15px;margin:9px 0;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}summary{cursor:pointer;font-weight:800}details p{color:var(--muted);margin-bottom:0}
+pre{direction:ltr;text-align:left;white-space:pre;overflow:auto;background:#061018;color:#b8f5d9;padding:17px;border-radius:14px;border:1px solid var(--line);font-size:12px;line-height:1.8}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:15px}.control{padding:14px;background:var(--panel2);border-radius:13px;margin-bottom:10px}.control label{display:flex;justify-content:space-between;font-weight:800}.control input{width:100%;accent-color:var(--mint)}.wave{height:90px;background:var(--panel2);border-radius:12px;display:flex;align-items:center;padding:10px}.pulse{height:45px;background:var(--mint);width:50%;transition:width .2s}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.metric{text-align:center;background:var(--panel2);border-radius:10px;padding:9px}.metric b{display:block;color:var(--mint)}.metric small{color:var(--muted);font-size:10px}
+footer{text-align:center;border-top:1px solid var(--line);padding:30px;color:var(--muted);font-size:13px}footer b{color:var(--mint)}
+[hidden]{display:none!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding:35px 20px}.actions{justify-content:center}.art{min-height:220px}.top{gap:8px}.top nav{order:3;width:100%;overflow:auto;flex-wrap:nowrap}.top nav a{white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}.heading{display:block}.heading p{margin-top:4px}}
+@media(max-width:600px){.wrap{padding:14px 12px 70px}.grid,.sim{grid-template-columns:1fr}.card,.stat{padding:14px}.hero{border-radius:20px}.green{font-size:75px}.stats{gap:8px}.stat strong{font-size:23px}nav a{font-size:11px;padding:5px 9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{header,.search,.actions{display:none!important}body{background:#fff;color:#111}.wrap{max-width:none}.card,.stat,.panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<a class="brand" href="#home">VIANA <b>FARHADIEH</b><small>SMART GREENHOUSE ENGINEERING ATLAS</small></a>
+<nav>
+<a href="#home">خانه</a><a href="#greenhouse">مبانی</a><a href="#protocols">پروتکل‌ها</a><a href="#sensors">سنسورها</a><a href="#mcu">میکروکنترلرها</a><a href="#actuators">عملگرها</a><a href="#pwm">PWM</a><a href="#iot">IoT و AI</a><a href="#prototype">نمونه‌سازی</a><a href="#glossary">واژه‌نامه</a>
+</nav><button class="tool" id="themeBtn">☼ / ☾</button>
+</div></header>
+<main class="wrap" id="home">
+<section class="hero">
+<div><span class="eyebrow">VIANA FARHADIEH · SMART GREENHOUSE LAB</span>
+<h1>از یک ایده سبز<br>تا <span>یک گلخانه هوشمند</span></h1>
+<p>دانشنامه‌ای آموزشی و مهندسی برای شناخت سنسورها، میکروکنترلرها، ارتباطات صنعتی، کنترل خودکار، اینترنت اشیا و هوش مصنوعی؛ جایی که الکترونیک به مدیریت علمی محیط رشد گیاه کمک می‌کند.</p>
+<div class="actions"><a class="btn primary" href="#greenhouse">ورود به آزمایشگاه</a><a class="btn" href="#sensors">کاوش سنسورها</a><a class="btn" href="#prototype">نقشه ساخت نمونه</a></div></div>
+<div class="art"><span class="art-label">SMART GREENHOUSE / ENGINEERING</span><div class="green">🌱</div><span class="art-foot">SENSING · CONTROL · DATA · GROWTH</span></div>
+</section>
+<div class="stats">
+<div class="stat"><strong>۱۰+</strong><span>خانواده سنسور و ابزار اندازه‌گیری</span></div>
+<div class="stat"><strong>۹</strong><span>روش و پروتکل ارتباطی</span></div>
+<div class="stat"><strong>۴</strong><span>گروه کنترل‌کننده اصلی</span></div>
+<div class="stat"><strong>۳۶۰°</strong><span>نگاه از سنجش تا تصمیم‌گیری</span></div>
+</div>
+<section class="search"><label for="siteSearch">جست‌وجو در دانشنامه</label><input id="siteSearch" type="search" placeholder="مثلاً SHT40، RS485، رطوبت خاک، PWM یا MQTT"><div id="searchMeta">نام قطعه یا فناوری را بنویسید تا بخش‌های مرتبط پیدا شوند.</div></section>
+
+<section class="section" id="greenhouse">
+<div class="heading"><h2>فصل اول | گلخانه هوشمند چیست؟</h2><p>SMART GREENHOUSE FUNDAMENTALS</p></div>
+<p class="lead">گلخانه هوشمند سامانه‌ای است که شرایط محیطی و وضعیت کشت را با سنسورها اندازه می‌گیرد، داده‌ها را تحلیل می‌کند و بر اساس منطق کنترلی، تجهیزات را به‌صورت خودکار یا نیمه‌خودکار راه‌اندازی می‌کند. هدف، ایجاد محیطی پایدارتر و تصمیم‌گیری مبتنی بر داده است؛ نه صرفاً روشن و خاموش کردن چند وسیله.</p>
+<div class="grid">
+<article class="card"><span class="tag">01 · SENSING</span><h3>لایه حس‌کردن</h3><p>اندازه‌گیری دما، رطوبت نسبی، نور، رطوبت بستر، CO₂، pH، EC و سطح آب. هر اندازه‌گیری باید واحد، محدوده و دقت مشخص داشته باشد.</p></article>
+<article class="card"><span class="tag">02 · PROCESSING</span><h3>لایه پردازش</h3><p>میکروکنترلر داده را می‌خواند، خطاهای آشکار را بررسی می‌کند، فیلتر و منطق تصمیم‌گیری را اجرا می‌کند و وضعیت سیستم را ثبت می‌کند.</p></article>
+<article class="card"><span class="tag">03 · ACTUATION</span><h3>لایه عملگر</h3><p>فن، پمپ، شیر برقی، چراغ رشد، مه‌پاش و دریچه‌ها فرمان را به تغییر واقعی در محیط تبدیل می‌کنند.</p></article>
+<article class="card"><span class="tag">04 · COMMUNICATION</span><h3>لایه ارتباط و پایش</h3><p>نمایشگر محلی، شبکه سیمی یا بی‌سیم و داشبورد امکان مشاهده روندها، ثبت داده و دریافت هشدار را فراهم می‌کنند.</p></article>
+</div>
+<h3>چرخه عملکرد سامانه</h3>
+<div class="toc"><a>اندازه‌گیری</a><a>اعتبارسنجی داده</a><a>مقایسه با هدف</a><a>تصمیم‌گیری</a><a>اجرای فرمان</a><a>بازخورد و ثبت نتیجه</a></div>
+<div class="note good">اصل مهم طراحی: سیستم باید در قطع اینترنت نیز بتواند کنترل‌های ضروری و حفاظت‌های محلی را انجام دهد. برای خطاهای سنسور، قطع برق و وضعیت اضطراری، حالت امن تعریف کنید.</div>
+</section>
+
+<section class="section" id="protocols">
+<div class="heading"><h2>فصل دوم | پروتکل‌ها و روش‌های ارتباطی</h2><p>COMMUNICATION PROTOCOLS</p></div>
+<p class="lead">پروتکل ارتباطی مجموعه‌ای از قواعد برای تبادل داده است. انتخاب آن به فاصله، نویز محیط، تعداد گره‌ها، سرعت، هزینه کابل‌کشی، توان مصرفی و سازگاری تجهیزات بستگی دارد.</p>
+<div class="tablewrap"><table><thead><tr><th>روش</th><th>نوع</th><th>ویژگی و کاربرد</th><th>محدودیت / نکته</th></tr></thead><tbody>
+<tr><td>GPIO</td><td>سیمی، سطح منطقی</td><td>خواندن کلید و فرمان ساده روشن/خاموش</td><td>پروتکل شبکه‌ای نیست؛ برای فاصله کوتاه</td></tr>
+<tr><td>UART</td><td>سریال ناهمگام</td><td>ارتباط نقطه‌به‌نقطه، ماژول GPS و مبدل‌ها</td><td>سطح ولتاژ و نرخ baud دو طرف باید سازگار باشد</td></tr>
+<tr><td>I²C</td><td>سریال، دو سیمه</td><td>اتصال چند سنسور روی SDA و SCL</td><td>فاصله کوتاه؛ آدرس تکراری و مقاومت Pull-up مهم است</td></tr>
+<tr><td>SPI</td><td>سریال، همگام</td><td>ارتباط سریع با نمایشگر، حافظه و مبدل‌ها</td><td>خط انتخاب تراشه و تعداد سیم بیشتر</td></tr>
+<tr><td>RS-485</td><td>لایه فیزیکی تفاضلی</td><td>مناسب مسیرهای طولانی‌تر و محیط صنعتی پرنویز</td><td>ترمینیشن، بایاس و توپولوژی باس باید درست باشد</td></tr>
+<tr><td>Modbus RTU</td><td>پروتکل کاربردی روی سریال</td><td>رایج در تجهیزات صنعتی و سنسورهای چندپارامتری</td><td>اغلب روی RS-485 اجرا می‌شود؛ آدرس و تنظیم سریال لازم است</td></tr>
+<tr><td>Wi‑Fi</td><td>بی‌سیم محلی</td><td>اتصال ESP32 به روتر و داشبورد</td><td>پوشش، تداخل، امنیت و پایداری شبکه بررسی شود</td></tr>
+<tr><td>Bluetooth LE</td><td>بی‌سیم کوتاه‌برد</td><td>راه‌اندازی و پایش نزدیک با مصرف انرژی کمتر</td><td>برای پوشش وسیع گلخانه به‌تنهایی کافی نیست</td></tr>
+<tr><td>LoRa</td><td>بی‌سیم دوربرد کم‌سرعت</td><td>ارسال داده‌های کم‌حجم از گره‌های پراکنده</td><td>برای کنترل بلادرنگ پرسرعت یا تصویر مناسب نیست</td></tr>
+<tr><td>MQTT</td><td>پیام‌رسانی کاربردی</td><td>انتشار/اشتراک داده بین دستگاه و سرور</td><td>به شبکه IP و Broker نیاز دارد؛ امنیت و QoS مهم‌اند</td></tr>
+</tbody></table></div>
+<h3>مقایسه انتخاب سریع</h3>
+<div class="grid">
+<article class="card"><h3>برای سنسورهای روی یک برد</h3><p>I²C برای چند سنسور کم‌سرعت و SPI برای ماژول‌های سریع‌تر انتخاب‌های متداولی هستند. طول سیم را کوتاه نگه دارید.</p></article>
+<article class="card"><h3>برای کابل‌کشی طولانی</h3><p>RS-485 به‌همراه Modbus RTU گزینه‌ای رایج است. کابل زوج‌تابیده، زمین مرجع مناسب و ترمینیشن در دو انتهای باس را بررسی کنید.</p></article>
+<article class="card"><h3>برای پایش بی‌سیم</h3><p>Wi‑Fi برای داشبورد محلی و LoRa برای داده کم‌حجم از فاصله بیشتر قابل بررسی‌اند. ابتدا پوشش واقعی محل را آزمایش کنید.</p></article>
+<article class="card"><h3>برای یکپارچه‌سازی سامانه</h3><p>MQTT می‌تواند داده چند کنترل‌کننده را به داشبورد و پایگاه داده برساند. برای فرمان‌ها احراز هویت و کنترل دسترسی ضروری است.</p></article>
+</div>
+<div class="note">نکته: RS-485 خودِ پروتکل کاربردی نیست؛ استاندارد لایه فیزیکی است. Modbus RTU یکی از پروتکل‌هایی است که می‌تواند روی آن کار کند.</div>
+</section>
+
+<section class="section" id="sensors">
+<div class="heading"><h2>فصل سوم | دانشنامه سنسورها و ابزارهای اندازه‌گیری</h2><p>SENSORS & MEASUREMENT</p></div>
+<p class="lead">سنسور خوب فقط قطعه‌ای با عدد خروجی نیست. محدوده، دقت، تکرارپذیری، زمان پاسخ، کالیبراسیون، شرایط محیطی و محل نصب در کیفیت داده تعیین‌کننده‌اند.</p>
+<div class="tablewrap"><table><thead><tr><th>پارامتر</th><th>قطعه / خانواده پیشنهادی</th><th>رابط معمول</th><th>نکته انتخاب و کاربرد</th></tr></thead><tbody>
+<tr><td>دما و رطوبت هوا</td><td>SHT20، SHT31، SHT40، BME280</td><td>I²C / برخی مدل‌ها I²C یا SPI</td><td>برای اندازه‌گیری پایدار، تهویه اطراف سنسور و محافظت در برابر قطرات آب مهم است.</td></tr>
+<tr><td>دما و رطوبت اقتصادی</td><td>DHT11، DHT22 / AM2302</td><td>سیگنال دیجیتال اختصاصی</td><td>مناسب آموزش و نمونه ساده؛ محدودیت دقت و نرخ نمونه‌برداری را در نظر بگیرید.</td></tr>
+<tr><td>نور محیط</td><td>BH1750</td><td>I²C</td><td>خروجی لوکس؛ برای تخمین روشنایی محیط، نه اندازه‌گیری تخصصی نور فتوسنتزی.</td></tr>
+<tr><td>نور محیط پیشرفته‌تر</td><td>TSL2561</td><td>I²C</td><td>سنسور نور با پاسخ طیفی چندکاناله؛ وضعیت موجودی و کتابخانه سازگار بررسی شود.</td></tr>
+<tr><td>نور فتوسنتزی</td><td>Quantum PAR / PPFD sensor</td><td>آنالوگ یا دیجیتال، بسته به مدل</td><td>برای سنجش PPFD و محاسبه DLI مناسب‌تر از لوکس‌متر است.</td></tr>
+<tr><td>CO₂</td><td>MH-Z19B، SCD30، SCD40</td><td>UART / I²C</td><td>مدل NDIR یا فناوری مشخص‌شده در دیتاشیت؛ کالیبراسیون و محل نصب اهمیت دارد.</td></tr>
+<tr><td>رطوبت خاک</td><td>سنسور خازنی رطوبت خاک</td><td>آنالوگ</td><td>در برابر نوع مقاومتی معمولاً خوردگی کمتری دارد؛ برای هر نوع بستر کالیبره شود.</td></tr>
+<tr><td>pH محلول</td><td>پروب pH به‌همراه ماژول واسط</td><td>آنالوگ</td><td>نیازمند محلول‌های بافر کالیبراسیون، نگهداری پروب و جبران دما است.</td></tr>
+<tr><td>EC محلول</td><td>پروب EC و مدار اندازه‌گیری</td><td>آنالوگ / دیجیتال</td><td>برای برآورد هدایت الکتریکی و غلظت نسبی یون‌ها؛ جبران دما مهم است.</td></tr>
+<tr><td>دمای آب و خاک</td><td>DS18B20 ضدآب</td><td>1-Wire</td><td>چند سنسور می‌توانند روی یک گذرگاه باشند؛ شماره سریال و Pull-up لازم است.</td></tr>
+<tr><td>دمای دقیق‌تر</td><td>PT100 / PT1000</td><td>از طریق مبدل RTD</td><td>برای دقت بهتر به مدار واسط مناسب و طراحی سیم‌کشی ۲، ۳ یا ۴ سیمه نیاز دارد.</td></tr>
+<tr><td>دمای ساده</td><td>NTC ترمیستور</td><td>آنالوگ با تقسیم مقاومتی</td><td>ارزان و حساس؛ برای تبدیل مقاومت به دما به منحنی یا معادله کالیبره نیاز است.</td></tr>
+<tr><td>سطح آب</td><td>فلوتر، سنسور خازنی، اولتراسونیک</td><td>دیجیتال / آنالوگ</td><td>فلوتر ساده و قابل اعتماد؛ اولتراسونیک به کف، بخار و شکل مخزن حساس است.</td></tr>
+<tr><td>دبی آب</td><td>فلومتر توربینی / Hall</td><td>پالس دیجیتال</td><td>برای تشخیص جریان واقعی و پایش آبیاری؛ ضریب پالس باید کالیبره شود.</td></tr>
+<tr><td>فشار</td><td>Pressure transducer</td><td>آنالوگ / I²C</td><td>برای پایش فشار پمپ، فیلتر یا خطوط آبیاری؛ محدوده فشار متناسب انتخاب شود.</td></tr>
+<tr><td>کیفیت هوا</td><td>MQ-135 و سنسورهای VOC</td><td>آنالوگ / دیجیتال</td><td>برای آموزش روند تغییرات گازها؛ جایگزین اندازه‌گیری انتخابی و کالیبره‌شده گاز مشخص نیست.</td></tr>
+<tr><td>باران / نشتی</td><td>Rain / leak detector</td><td>دیجیتال / آنالوگ</td><td>برای هشدار ورود آب یا نشتی؛ محل نصب و خوردگی الکترود بررسی شود.</td></tr>
+</tbody></table></div>
+<h3>راهنمای جانمایی سنسورها</h3>
+<div class="grid">
+<article class="card"><h3>دما و رطوبت هوا</h3><p>در ارتفاع نزدیک تاج‌پوشش گیاه، دور از تابش مستقیم چراغ، دیواره داغ، قطره آب و خروجی مستقیم فن نصب شود.</p></article>
+<article class="card"><h3>نور</h3><p>حسگر رو به بالا و در ارتفاع تاج‌پوشش قرار گیرد. برای شناخت یکنواختی نور، چند نقطه را اندازه‌گیری کنید.</p></article>
+<article class="card"><h3>رطوبت بستر</h3><p>در ناحیه ریشه و عمق ثابت نصب شود. نوع خاک، کوکوپیت یا بستر کشت روی قرائت اثر می‌گذارد.</p></article>
+<article class="card"><h3>CO₂</h3><p>در ناحیه هوای گیاه و دور از بازدم افراد و جریان مستقیم تزریق گاز قرار گیرد؛ ارتفاع و تعداد نقاط به ابعاد گلخانه بستگی دارد.</p></article>
+</div>
+<div class="note good">برای هر سنسور شناسنامه بسازید: مدل دقیق، محدوده، دقت، ولتاژ، جریان، رابط، آدرس یا پایه‌ها، زمان پاسخ، روش کالیبراسیون، محل نصب و تاریخ آخرین بررسی.</div>
+</section>
+
+<section class="section" id="mcu">
+<div class="heading"><h2>فصل چهارم | میکروکنترلرها و معماری کنترل</h2><p>MICROCONTROLLERS</p></div>
+<p class="lead">میکروکنترلر مغز کنترلی سیستم است؛ داده را می‌خواند، منطق را اجرا می‌کند و فرمان می‌فرستد. انتخاب برد بر اساس تعداد I/O، ADC، تایمرها، رابط‌ها، حافظه، شبکه، مصرف و پشتیبانی نرم‌افزاری انجام می‌شود.</p>
+<div class="grid">
+<article class="card"><span class="tag">BEGINNER</span><h3>Arduino Uno</h3><p>مناسب یادگیری ورودی/خروجی، سنسورهای ساده و نمونه اولیه کوچک. Wi‑Fi داخلی ندارد و منابع سخت‌افزاری آن محدودتر است.</p><div class="chips"><span class="chip">آموزشی</span><span class="chip">ساده</span><span class="chip">I²C / SPI / UART</span></div></article>
+<article class="card"><span class="tag">MORE I/O</span><h3>Arduino Mega 2560</h3><p>پایه‌ها و رابط‌های سریال بیشتری نسبت به Uno؛ برای پروژه‌های آموزشی دارای ماژول‌های زیاد مفید است. ارتباط بی‌سیم داخلی ندارد.</p><div class="chips"><span class="chip">I/O زیاد</span><span class="chip">چند UART</span></div></article>
+<article class="card"><span class="tag">CONNECTED SYSTEM</span><h3>ESP32</h3><p>در بسیاری از مدل‌ها Wi‑Fi و Bluetooth داخلی، PWM و رابط‌های متنوع دارد؛ انتخاب مناسبی برای نمونه‌های IoT است. سطح منطقی GPIO معمولاً ۳٫۳ ولت است.</p><div class="chips"><span class="chip">Wi‑Fi</span><span class="chip">Bluetooth</span><span class="chip">PWM</span></div></article>
+<article class="card"><span class="tag">ADVANCED CONTROL</span><h3>STM32</h3><p>خانواده متنوع مبتنی بر ARM با گزینه‌های متعدد پردازش، تایمر، ADC و ارتباطات؛ انتخاب مدل به نیاز پروژه و تجربه برنامه‌نویسی بستگی دارد.</p><div class="chips"><span class="chip">ARM</span><span class="chip">Timers</span><span class="chip">ADC</span></div></article>
+</div>
+<div class="tablewrap"><table><thead><tr><th>معیار</th><th>Uno</th><th>Mega</th><th>ESP32</th><th>STM32</th></tr></thead><tbody>
+<tr><td>کاربری مناسب</td><td>آموزشی و ساده</td><td>تعداد I/O بیشتر</td><td>IoT و کنترل متصل</td><td>کنترل و پردازش متنوع</td></tr>
+<tr><td>Wi‑Fi داخلی</td><td>خیر</td><td>خیر</td><td>در بسیاری از مدل‌ها</td><td>بسته به مدل</td></tr>
+<tr><td>Bluetooth</td><td>خیر</td><td>خیر</td><td>در بسیاری از مدل‌ها</td><td>بسته به مدل</td></tr>
+<tr><td>نکته مهم</td><td>منابع محدودتر</td><td>ابعاد بزرگ‌تر</td><td>GPIO معمولاً ۳٫۳V</td><td>تنوع زیاد؛ دیتاشیت مدل ضروری</td></tr>
+</tbody></table></div>
+<h3>معماری پیشنهادی برای نمونه رومیزی</h3>
+<div class="grid">
+<article class="card"><h3>حس‌کردن</h3><p>SHT40 برای دما و رطوبت، BH1750 برای روشنایی، سنسور خازنی خاک و فلوتر سطح آب.</p></article>
+<article class="card"><h3>پردازش</h3><p>ESP32 برای خواندن سنسورها، منطق کنترلی، ثبت داده و ارتباط Wi‑Fi؛ در صورت نیاز مبدل RS‑485.</p></article>
+<article class="card"><h3>عملگر</h3><p>فن و پمپ کم‌ولتاژ با MOSFET یا درایور مناسب؛ چراغ رشد با درایور مخصوص خود.</p></article>
+<article class="card"><h3>پایش</h3><p>نمایشگر محلی، داشبورد وب یا MQTT برای مشاهده داده‌ها، هشدارها و روند تغییرات.</p></article>
+</div>
+</section>
+
+<section class="section" id="actuators">
+<div class="heading"><h2>فصل پنجم | عملگرها، تجهیزات کنترلی و تغذیه</h2><p>ACTUATORS & POWER ELECTRONICS</p></div>
+<p class="lead">عملگر فرمان کنترل‌کننده را به تغییر فیزیکی تبدیل می‌کند. انتخاب آن باید با توان، ولتاژ، جریان راه‌اندازی، نوع بار، شرایط رطوبت و روش کنترل سازگار باشد.</p>
+<div class="tablewrap"><table><thead><tr><th>عملگر</th><th>کاربرد</th><th>روش فرمان</th><th>نکته طراحی</th></tr></thead><tbody>
+<tr><td>فن DC</td><td>تهویه و جابه‌جایی هوا</td><td>MOSFET یا ورودی PWM سازگار</td><td>جریان راه‌اندازی و نامی از دیتاشیت بررسی شود.</td></tr>
+<tr><td>فن AC</td><td>تهویه توان بالاتر</td><td>رله/کنتاکتور یا کنترلر دور مخصوص</td><td>PWM مستقیم GPIO برای بار AC مناسب نیست.</td></tr>
+<tr><td>پمپ DC</td><td>آبیاری و گردش محلول</td><td>MOSFET یا درایور موتور</td><td>حفاظت بار القایی و جلوگیری از کارکرد خشک ضروری است.</td></tr>
+<tr><td>شیر برقی</td><td>باز و بسته‌کردن مسیر آب</td><td>درایور ترانزیستوری یا رله مناسب</td><td>ولتاژ، فشار کاری و حالت عادی شیر بررسی شود.</td></tr>
+<tr><td>سروو / موتور گیربکس</td><td>حرکت دریچه و پرده</td><td>سیگنال فرمان یا H-Bridge</td><td>محدودکننده مکانیکی و فیدبک موقعیت مفید است.</td></tr>
+<tr><td>مه‌پاش</td><td>افزایش رطوبت و خنک‌سازی تبخیری</td><td>درایور متناسب با مدل</td><td>از اشباع بیش‌ازحد هوا و خیس‌شدن تجهیزات جلوگیری شود.</td></tr>
+<tr><td>چراغ رشد LED</td><td>نور مکمل گیاه</td><td>درایور جریان ثابت با ورودی Dim</td><td>ورودی PWM یا ۰–۱۰V باید با درایور سازگار باشد.</td></tr>
+</tbody></table></div>
+<h3>قطعات درایور و حفاظت</h3>
+<div class="grid">
+<article class="card"><h3>MOSFET Logic-Level</h3><p>برای کلیدزنی بار DC؛ مقاومت روشن، جریان، ولتاژ، دفع گرما و ولتاژ گیت بررسی شود.</p></article>
+<article class="card"><h3>رله مکانیکی و SSR</h3><p>برای روشن/خاموش بار مناسب‌اند؛ رله مکانیکی برای PWM سریع طراحی نشده است. مشخصات نوع AC یا DC مهم است.</p></article>
+<article class="card"><h3>H-Bridge</h3><p>برای کنترل جهت و سرعت موتور DC؛ جریان لحظه‌ای، افت ولتاژ و حفاظت حرارتی را بررسی کنید.</p></article>
+<article class="card"><h3>دیود Flyback</h3><p>برای مهار ولتاژ برگشتی سیم‌پیچ در موتور، شیر برقی و رله DC، با انتخاب متناسب با جریان و سرعت قطع.</p></article>
+</div>
+<h3>اصول طراحی تغذیه</h3>
+<ul>
+<li>ریل تغذیه بخش منطقی و بارهای پرجریان را اصولی طراحی کنید تا افت ولتاژ موتور باعث ریست کنترل‌کننده نشود.</li>
+<li>فیوز متناسب با سیم و بار، حفاظت پلاریته و حفاظت اضافه‌جریان را در نظر بگیرید.</li>
+<li>سیم موتور و پمپ را از سیم سنسورهای حساس جدا کنید و مسیر برگشت جریان را درست طراحی کنید.</li>
+<li>بردها را در محفظه مناسب رطوبت و گردوغبار قرار دهید؛ گلند کابل و آب‌بندی اتصالات مهم است.</li>
+</ul>
+<div class="note">ایمنی: برق شهر، هیترها و پمپ‌های پرقدرت خطر برق‌گرفتگی و آتش‌سوزی دارند. نصب و سیم‌کشی این بخش‌ها باید توسط فرد واجد صلاحیت انجام شود. برای نمونه آموزشی از ولتاژ پایین ایمن استفاده کنید.</div>
+</section>
+
+<section class="section" id="pwm">
+<div class="heading"><h2>فصل ششم | PWM؛ مدولاسیون پهنای پالس</h2><p>PULSE WIDTH MODULATION</p></div>
+<p class="lead">PWM روشی برای کنترل توان متوسط بار با تغییر نسبت زمان روشن‌بودن به کل دوره است. خروجی دیجیتال بین HIGH و LOW جابه‌جا می‌شود و Duty Cycle سهم زمان روشن‌بودن را مشخص می‌کند.</p>
+<div class="panel sim">
+<div><div class="control"><label>چرخه کاری <b><span id="dutyValue">50</span>%</b></label><input id="dutySlider" type="range" min="0" max="100" value="50"></div>
+<div class="control"><label>فرکانس <b><span id="freqValue">1000</span> Hz</b></label><input id="freqSlider" type="range" min="100" max="25000" step="100" value="1000"></div>
+<p class="lead">با تغییر Duty نسبت زمان HIGH تغییر می‌کند. فرکانس تعداد دوره‌ها در هر ثانیه است.</p></div>
+<div><div class="wave"><div class="pulse" id="pulse"></div></div><div class="metrics"><div class="metric"><b id="vavg">6.00 V</b><small>میانگین ایده‌آل از ۱۲V</small></div><div class="metric"><b id="ton">0.500 ms</b><small>زمان روشن</small></div><div class="metric"><b id="toff">0.500 ms</b><small>زمان خاموش</small></div></div></div>
+</div>
+<h3>فرمول‌های پایه</h3><div class="panel"><p dir="ltr" style="text-align:center;color:var(--mint);font-weight:900">D(%) = (Ton / T) × 100</p><p dir="ltr" style="text-align:center;color:var(--mint);font-weight:900">T = 1 / f</p><p dir="ltr" style="text-align:center;color:var(--mint);font-weight:900">Vavg ≈ D × Vhigh</p></div>
+<div class="tablewrap"><table><thead><tr><th>Duty</th><th>معنی</th><th>میانگین ایده‌آل از ۱۲V</th><th>مثال</th></tr></thead><tbody>
+<tr><td>۰٪</td><td>همیشه خاموش</td><td>۰V</td><td>فرمان توقف</td></tr><tr><td>۲۵٪</td><td>یک‌چهارم روشن</td><td>۳V</td><td>فرمان کم</td></tr><tr><td>۵۰٪</td><td>نصف زمان روشن</td><td>۶V</td><td>فرمان متوسط</td></tr><tr><td>۷۵٪</td><td>سه‌چهارم روشن</td><td>۹V</td><td>فرمان زیاد</td></tr><tr><td>۱۰۰٪</td><td>همیشه روشن</td><td>۱۲V</td><td>حداکثر فرمان</td></tr>
+</tbody></table></div>
+<h3>فرکانس و کاربرد</h3>
+<div class="tablewrap"><table><thead><tr><th>بار</th><th>مقدار نمونه</th><th>ملاحظه</th></tr></thead><tbody>
+<tr><td>LED</td><td>وابسته به درایور؛ گاهی ۱ تا ۲۵kHz</td><td>سوسو و مشخصات ورودی Dim بررسی شود.</td></tr><tr><td>فن چهار سیمه PWM</td><td>معمولاً نزدیک ۲۵kHz</td><td>دیتاشیت فن ملاک نهایی است.</td></tr><tr><td>موتور DC کوچک</td><td>اغلب چند kHz تا ده‌ها kHz</td><td>صدا، تلفات و درایور بررسی شود.</td></tr><tr><td>سروو موقعیت‌نما</td><td>اغلب حدود ۵۰Hz</td><td>پهنای پالس فرمان موقعیت است، نه دیمر توان معمولی.</td></tr>
+</tbody></table></div>
+<h3>نمونه کد ESP32 با Arduino Core 3.x</h3>
+<pre><code>const int FAN_PIN = 5;
+const int FREQ = 25000;
+const int RESOLUTION = 10; // 0..1023
+
+void setup() {
+  ledcAttach(FAN_PIN, FREQ, RESOLUTION);
+}
+
+void loop() {
+  // Replace with a real temperature reading
+  float temperature = 28.0;
+  float duty = constrain((temperature - 24.0) / 8.0, 0.0, 1.0);
+
+  ledcWrite(FAN_PIN, (int)(duty * 1023));
+  delay(1000);
+}</code></pre>
+<div class="note">ولتاژ لحظه‌ای PWM همچنان بین صفر و ولتاژ منبع تغییر می‌کند؛ Vavg یک میانگین ایده‌آل است. رفتار موتور، LED و پمپ الزاماً خطی با Duty نیست. GPIO فقط سیگنال فرمان می‌دهد و نباید بار پرقدرت را مستقیم تغذیه کند.</div>
+</section>
+
+<section class="section" id="iot">
+<div class="heading"><h2>فصل هفتم | اینترنت اشیا، داشبورد و هوش مصنوعی</h2><p>IOT · DATA · ARTIFICIAL INTELLIGENCE</p></div>
+<p class="lead">اینترنت اشیا دستگاه‌ها را به سامانه پایش و تحلیل متصل می‌کند. ارزش داده زمانی ایجاد می‌شود که زمان، واحد، شناسه سنسور و وضعیت اعتبار آن ثبت شود و به تصمیم قابل توضیح برسد.</p>
+<div class="grid">
+<article class="card"><span class="tag">DATA PIPELINE</span><h3>مسیر داده</h3><p>سنسور ← کنترل‌کننده ← شبکه محلی ← پایگاه داده ← داشبورد و هشدار. برای هر رکورد زمان و واحد ثبت شود.</p></article>
+<article class="card"><span class="tag">MQTT</span><h3>پیام‌رسانی سبک</h3><p>الگوی انتشار/اشتراک برای تبادل داده میان دستگاه‌ها و داشبورد. Topic، QoS، احراز هویت و رمزنگاری اهمیت دارند.</p></article>
+<article class="card"><span class="tag">EDGE COMPUTING</span><h3>پردازش لبه</h3><p>حفاظت‌هایی مانند توقف پمپ در سطح پایین آب باید روی کنترل‌کننده محلی اجرا شوند و به اینترنت وابسته نباشند.</p></article>
+<article class="card"><span class="tag">DASHBOARD</span><h3>داشبورد</h3><p>نمایش روند دما، رطوبت، نور، CO₂، خاک، وضعیت پمپ و هشدارها؛ نمودار روند از یک عدد لحظه‌ای اطلاعات بیشتری می‌دهد.</p></article>
+</div>
+<h3>نمونه ساختار Topic در MQTT</h3>
+<pre><code>viana/greenhouse/zone1/air/temperature
+viana/greenhouse/zone1/air/humidity
+viana/greenhouse/zone1/soil/moisture
+viana/greenhouse/zone1/light/ppfd
+viana/greenhouse/zone1/actuator/fan/state
+viana/greenhouse/zone1/alarm/low-water</code></pre>
+<h3>کاربردهای هوش مصنوعی در گلخانه</h3>
+<div class="tablewrap"><table><thead><tr><th>کاربرد</th><th>داده ورودی</th><th>خروجی احتمالی</th><th>اعتبارسنجی</th></tr></thead><tbody>
+<tr><td>پیش‌بینی دما</td><td>دما، رطوبت، نور، زمان و وضعیت تهویه</td><td>برآورد روند کوتاه‌مدت دما</td><td>مقایسه پیش‌بینی با مقدار واقعی</td></tr>
+<tr><td>تشخیص ناهنجاری</td><td>روند سنسورها و وضعیت عملگر</td><td>هشدار سنسور معیوب یا پمپ بدون جریان</td><td>تأیید با سنسور مستقل یا بازبینی انسانی</td></tr>
+<tr><td>بهینه‌سازی آبیاری</td><td>رطوبت خاک، دبی، نوع گیاه و مرحله رشد</td><td>پیشنهاد زمان و مدت آبیاری</td><td>محدودیت ایمنی و ثبت نتیجه چرخه</td></tr>
+<tr><td>بینایی ماشین</td><td>تصویر برگ و بوته</td><td>ردیابی رشد یا نشانه‌های احتمالی تنش</td><td>نور و زاویه ثابت؛ تأیید انسانی</td></tr>
+</tbody></table></div>
+<div class="note good">هوش مصنوعی جای سنسور سالم، داده باکیفیت و حفاظت سخت‌افزاری را نمی‌گیرد. تصمیم‌های حساس باید محدودیت ایمنی و امکان دخالت انسانی داشته باشند.</div>
+</section>
+
+<section class="section" id="prototype">
+<div class="heading"><h2>فصل هشتم | نقشه ساخت نمونه رومیزی برای جشنواره</h2><p>FROM IDEA TO WORKING PROTOTYPE</p></div>
+<p class="lead">برای نمونه آموزشی، ابتدا اندازه‌گیری و نمایش داده را پایدار کنید؛ سپس کنترل یک عملگر کم‌ولتاژ را اضافه کنید. توسعه مرحله‌ای، عیب‌یابی را ساده‌تر و نتیجه را قابل دفاع می‌کند.</p>
+<div class="tablewrap"><table><thead><tr><th>مرحله</th><th>فعالیت</th><th>خروجی قابل ارائه</th><th>آزمون پذیرش</th></tr></thead><tbody>
+<tr><td>۱. طراحی</td><td>نقشه بلوکی، فهرست قطعات و جانمایی</td><td>نقشه سیستم و جدول قطعات</td><td>نقش هر سنسور و عملگر روشن باشد.</td></tr>
+<tr><td>۲. سنجش</td><td>اتصال دما/رطوبت، نور و خاک</td><td>نمایش مقدار و واحد</td><td>مقایسه با ابزار مرجع و بررسی پایداری</td></tr>
+<tr><td>۳. کنترل</td><td>راه‌اندازی فن یا پمپ کم‌ولتاژ با درایور</td><td>کنترل خودکار و دستی</td><td>قطع اضطراری و حالت خطا کار کند.</td></tr>
+<tr><td>۴. ارتباط</td><td>نمایشگر محلی یا داشبورد و ثبت زمان‌دار</td><td>نمودار و گزارش داده</td><td>با قطع اینترنت کنترل محلی ادامه یابد.</td></tr>
+<tr><td>۵. ارزیابی</td><td>آزمایش سناریوها و ثبت نتایج</td><td>جدول و نمودار نتایج</td><td>نتیجه قابل تکرار و مستند باشد.</td></tr>
+</tbody></table></div>
+<div class="grid">
+<article class="card"><h3>مدار و سخت‌افزار</h3><p>نقشه سیم‌کشی، شماتیک تغذیه، مشخصات قطعات، عکس نمونه و جدول پایه‌های میکروکنترلر.</p></article>
+<article class="card"><h3>نرم‌افزار</h3><p>فلوچارت، الگوریتم، قطعه‌کدهای کلیدی، فیلتر داده و مدیریت خطا.</p></article>
+<article class="card"><h3>آزمایش</h3><p>سناریوی آزمون، داده خام، نمودار، خطای اندازه‌گیری و محدودیت‌های نمونه اولیه.</p></article>
+<article class="card"><h3>ارائه علمی</h3><p>مسئله، نوآوری، معماری، نمایش زنده، نتایج واقعی و مسیر توسعه آینده.</p></article>
+</div>
+<div class="note">اعداد عملکردی مانند درصد صرفه‌جویی آب یا افزایش رشد را فقط پس از اندازه‌گیری واقعی گزارش کنید. ادعای بدون آزمون، ارزش علمی پروژه را کاهش می‌دهد.</div>
+<h3>چک‌لیست پیش از نمایش</h3>
+<ul><li>سنسورها مقدار و واحد درست نشان می‌دهند.</li><li>برای هر عملگر، کنترل دستی و خودکار تعریف شده است.</li><li>قطع سنسور یا افت سطح آب به وضعیت امن منجر می‌شود.</li><li>سیم‌کشی مرتب، عایق‌کاری و محفظه مناسب وجود دارد.</li><li>نتایج آزمایش و محدودیت‌ها صادقانه مستند شده‌اند.</li></ul>
+</section>
+
+<section class="section" id="glossary">
+<div class="heading"><h2>واژه‌نامه مهندسی</h2><p>ENGINEERING GLOSSARY</p></div>
+<div class="tablewrap"><table><thead><tr><th>اصطلاح</th><th>معنی</th><th>توضیح کوتاه</th></tr></thead><tbody>
+<tr><td>GPIO</td><td>ورودی/خروجی عمومی</td><td>پایه قابل برنامه‌ریزی میکروکنترلر</td></tr><tr><td>ADC</td><td>مبدل آنالوگ به دیجیتال</td><td>تبدیل ولتاژ آنالوگ به عدد</td></tr><tr><td>PWM</td><td>مدولاسیون پهنای پالس</td><td>کنترل توان با تغییر Duty Cycle</td></tr><tr><td>UART</td><td>ارتباط سریال ناهمگام</td><td>ارتباط با خطوط TX و RX</td></tr><tr><td>Baud Rate</td><td>نرخ نماد</td><td>تعداد نماد در ثانیه</td></tr><tr><td>PPFD</td><td>چگالی شار فوتونی فتوسنتزی</td><td>نور فتوسنتزی رسیده در واحد سطح و زمان</td></tr><tr><td>DLI</td><td>انتگرال نور روزانه</td><td>مجموع نور فتوسنتزی دریافتی گیاه در روز</td></tr><tr><td>NDIR</td><td>فروسرخ غیرپاشنده</td><td>روش متداول اندازه‌گیری CO₂</td></tr><tr><td>MQTT</td><td>پروتکل پیام‌رسانی سبک</td><td>الگوی انتشار/اشتراک برای IoT</td></tr><tr><td>EMI</td><td>تداخل الکترومغناطیسی</td><td>نویز ناشی از میدان‌های الکترومغناطیسی</td></tr><tr><td>Hysteresis</td><td>هیسترزیس</td><td>فاصله بین آستانه روشن و خاموش برای جلوگیری از قطع‌و‌وصل مکرر</td></tr><tr><td>PID</td><td>کنترل تناسبی-انتگرالی-مشتقی</td><td>کنترل‌کننده بازخوردی با سه مؤلفه</td></tr><tr><td>Broker</td><td>کارگزار پیام</td><td>سرور واسط پیام‌ها در MQTT</td></tr><tr><td>RTD</td><td>حسگر دمای مقاومتی</td><td>اندازه‌گیری دما با تغییر مقاومت</td></tr></tbody></table></div>
+</section>
+<section class="section">
+<div class="heading"><h2>پرسش‌های متداول</h2><p>FAQ</p></div>
+<details><summary>برای یک گلخانه رومیزی کدام برد مناسب‌تر است؟</summary><p>اگر اتصال Wi‑Fi و توسعه IoT لازم است، بسیاری از مدل‌های ESP32 گزینه مناسبی‌اند. برای آموزش پایه و مدار ساده، Arduino Uno نیز کافی است.</p></details>
+<details><summary>آیا سنسور BH1750 برای نور رشد کافی است؟</summary><p>این سنسور روشنایی را بر حسب لوکس می‌سنجد. برای سنجش تخصصی نور فتوسنتزی و PPFD، حسگر PAR مناسب‌تر است.</p></details>
+<details><summary>آیا می‌توان پمپ را مستقیم به پایه ESP32 وصل کرد؟</summary><p>خیر. پایه GPIO برای تغذیه پمپ طراحی نشده است. از درایور قدرت، منبع مناسب و حفاظت بار القایی استفاده کنید.</p></details>
+<details><summary>آیا گلخانه بدون اینترنت هوشمند می‌ماند؟</summary><p>بله. اندازه‌گیری و کنترل‌های ضروری باید محلی باشند؛ اینترنت برای پایش از راه دور، ثبت ابری یا تحلیل تکمیلی استفاده می‌شود.</p></details>
+</section>
+<div class="note good">این دانشنامه محتوای آموزشی مستقل برای پروژه گلخانه هوشمند است. پیش از ساخت مدار واقعی، دیتاشیت مدل دقیق قطعه، ولتاژهای منطقی، شرایط محیطی و الزامات ایمنی را بررسی کنید.</div>
+</main>
+<footer>طراحی و تدوین: <b>ویانا فرهادیه</b> · دانشنامه مهندسی گلخانه هوشمند · 2026</footer>
+<script>
+const root=document.documentElement;
+const themeBtn=document.getElementById('themeBtn');
+try{const saved=localStorage.getItem('viana-theme');if(saved)root.dataset.theme=saved}catch(e){}
+themeBtn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('viana-theme',root.dataset.theme)}catch(e){}});
+const d=document.getElementById('dutySlider'),f=document.getElementById('freqSlider');
+function updatePWM(){const duty=+d.value,freq=+f.value,T=1000/freq,ton=T*duty/100,toff=T-ton;
+document.getElementById('dutyValue').textContent=duty;document.getElementById('freqValue').textContent=freq;
+document.getElementById('vavg').textContent=(12*duty/100).toFixed(2)+' V';
+document.getElementById('ton').textContent=ton.toFixed(3)+' ms';document.getElementById('toff').textContent=toff.toFixed(3)+' ms';
+document.getElementById('pulse').style.width=duty+'%'}
+d.addEventListener('input',updatePWM);f.addEventListener('input',updatePWM);updatePWM();
+const search=document.getElementById('siteSearch'),meta=document.getElementById('searchMeta');
+const searchable=[...document.querySelectorAll('.card,.tablewrap tbody tr,details')];
+search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase('fa');let hits=0;
+searchable.forEach(el=>{const ok=!q||el.innerText.toLocaleLowerCase('fa').includes(q);el.hidden=!ok;if(q&&ok)hits++});
+meta.textContent=!q?'نام قطعه یا فناوری را بنویسید تا بخش‌های مرتبط پیدا شوند.':(hits?hits+' نتیجه مرتبط پیدا شد.':'نتیجه‌ای پیدا نشد؛ عبارت دیگری را امتحان کنید.')});
+const navLinks=[...document.querySelectorAll('nav a')];
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-25% 0px -65% 0px'});
+document.querySelectorAll('main section[id],main[id]').forEach(el=>observer.observe(el))}
+</script>
+</body></html>
